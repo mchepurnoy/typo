@@ -183,6 +183,36 @@
         }
       }
     },
+    "Cancel": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отменить"
+          }
+        }
+      }
+    },
+    "Check Words": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверка слов"
+          }
+        }
+      }
+    },
+    "Check Words…": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверить слова…"
+          }
+        }
+      }
+    },
     "Check for Updates…": {
       "localizations": {
         "ru": {
@@ -199,6 +229,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Проверять обновления автоматически"
+          }
+        }
+      }
+    },
+    "Checking…": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверка…"
           }
         }
       }
@@ -269,6 +309,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "английский"
+          }
+        }
+      }
+    },
+    "Exception that looks like a typo of “%@”": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Исключение, похожее на опечатку в «%@»"
+          }
+        }
+      }
+    },
+    "Exception that stops a correction to a common word": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Исключение, которое мешает исправить частое слово"
           }
         }
       }
@@ -383,12 +443,12 @@
         }
       }
     },
-    "Kept as typed, never converted. Backspace right after a correction adds the word here.": {
+    "Kept as typed, never converted. Backspace right after a correction adds the word here once you type on.": {
       "localizations": {
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Остаются как набраны и никогда не переводятся. Backspace сразу после исправления добавляет слово сюда."
+            "value": "Остаются как набраны и никогда не переводятся. Backspace сразу после исправления добавляет слово сюда, когда вы продолжаете печатать."
           }
         }
       }
@@ -443,12 +503,32 @@
         }
       }
     },
+    "Learned both ways: the two undo each other": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выучено в обе стороны: правила отменяют друг друга"
+          }
+        }
+      }
+    },
     "Learned words": {
       "localizations": {
         "ru": {
           "stringUnit": {
             "state": "translated",
             "value": "Выученные слова"
+          }
+        }
+      }
+    },
+    "Learned, but a real word: spoiled each time you type it": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выучено, но это настоящее слово: портится каждый раз, когда вы его пишете"
           }
         }
       }
@@ -519,6 +599,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Нечего исправлять: включите поддерживаемую раскладку с другим алфавитом, например «Русская – ПК» вместе с U.S."
+          }
+        }
+      }
+    },
+    "Nothing to remove: your exceptions and learned words look right.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалять нечего: исключения и выученные слова выглядят правильно."
           }
         }
       }
@@ -619,6 +709,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Удалить"
+          }
+        }
+      }
+    },
+    "Remove (%lld)": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить (%lld)"
           }
         }
       }
@@ -769,6 +869,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Переключать раскладку автоматически"
+          }
+        }
+      }
+    },
+    "These words look wrong. Untick the ones to keep.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Эти слова выглядят неправильно. Снимите отметку с тех, что нужно оставить."
           }
         }
       }
