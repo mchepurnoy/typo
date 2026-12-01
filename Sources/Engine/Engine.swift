@@ -72,9 +72,13 @@ public struct Engine: Sendable {
     /// The word just finished with Space and left alone, while the hotkey can still convert it
     /// (next event only).
     private var finished: (keys: [Key], layout: any Layout)?
-    /// The word before the current one, if it was left alone and only one Space separates them:
-    /// the next word's correction may take it along (`yt ghbdtn` → `не привет`).
-    private var previous: (keys: [Key], layout: any Layout)?
+    /// The last few words before the current one, oldest first, each left alone and followed by
+    /// exactly one Space: the next word's correction may take them along (`yt ghbdtn` → `не
+    /// привет`, `f yt ujnjd` → `а не готов`). In memory only, like the word itself (ADR 0003).
+    private var previousWords: [(keys: [Key], layout: any Layout)] = []
+    /// The exception (and learned word to forget) a Backspace revert asks for, recorded by the next
+    /// event unless it erases too: erasing right after a revert means the user was editing.
+    private var pendingRevert: PendingRevert?
     /// A word left alone and finished with Space, while Backspace may be erasing it: `remaining` is
     /// how many of its characters (and the Space) are still on screen.
     private var erasing: (keys: [Key], layout: any Layout, remaining: Int)?
@@ -88,6 +92,15 @@ public struct Engine: Sendable {
     /// these tags are kept, never the words (ADR 0003).
     private var recentLanguages: [Set<Language>] = []
     private var detector: Detector
+
+    private struct PendingRevert {
+        let word: String
+        let recordsException: Bool
+        let forgetsLearnedWord: Bool
+    }
+
+    /// How many words before a correction it may take along.
+    static let maxPreviousWords = 3
 
     private struct Revertible {
         let correction: Correction
@@ -104,6 +117,10 @@ public struct Engine: Sendable {
         var wasException = false
         /// For a manual conversion of the word being typed: how it was tracked before.
         var wordBefore: (layout: any Layout, keyScripts: [Script?])?
+        /// For a manual conversion: whether it learned the word, and the learned word (its opposite)
+        /// it forgot, so toggling back restores both.
+        var learned = true
+        var forgotOpposite: String?
 
         /// Whether the user asked for it with the hotkey, rather than detection.
         var isManual: Bool { kind == .manualConversion }
@@ -136,6 +153,30 @@ public struct Engine: Sendable {
     }
 
     public mutating func handle(_ event: InputEvent, layouts: ActiveLayouts) -> Response {
+        // Settled first: an exception the user confirms counts for this very event
+        let settled = settlePendingRevert(before: event)
+        var response = respond(to: event, layouts: layouts)
+        response.actions.insert(contentsOf: settled, at: 0)
+        return response
+    }
+
+    /// Records what the last Backspace revert asked for, unless `event` erases too.
+    private mutating func settlePendingRevert(before event: InputEvent) -> [Action] {
+        guard let pending = pendingRevert else { return [] }
+        pendingRevert = nil
+        if event == .backspace || event == .deleteWord { return [] }
+        var actions: [Action] = []
+        if pending.forgetsLearnedWord, settings.learnedWords.remove(pending.word) != nil {
+            actions.append(.forgetLearnedWord(pending.word))
+        }
+        if pending.recordsException {
+            settings.exceptions.insert(pending.word)
+            actions.append(.recordException(pending.word))
+        }
+        return actions
+    }
+
+    private mutating func respond(to event: InputEvent, layouts: ActiveLayouts) -> Response {
         if case .appActivated(let app) = event { activeApp = app }
         if case .passwordField(let focused) = event {
             inPasswordField = focused
@@ -157,7 +198,7 @@ public struct Engine: Sendable {
         revertible = nil
         finished = nil
         // Only word keys may come between the previous word and the next boundary
-        if case .key = event {} else if case .boundary = event {} else { previous = nil }
+        if case .key = event {} else if case .boundary = event {} else { previousWords = [] }
         switch event {
         case .key(let key):
             // Typing again: a partial erase was an edit, and a started abandonment did not happen
@@ -170,7 +211,7 @@ public struct Engine: Sendable {
             return .pass
         case .backspace:
             if let justConverted, !justConverted.isManual {
-                return .swallow(revert(justConverted), rewrite: justConverted.reverted)
+                return .swallow(revert(justConverted, confirmedLater: true), rewrite: justConverted.reverted)
             }
             if word.isEmpty {
                 // Editing text before the word, maybe the correction itself: it no longer counts
@@ -218,9 +259,9 @@ public struct Engine: Sendable {
             erased = nil
             erasing = nil
             abandoning = nil
-            // The word before only counts if exactly one Space and this word's keys follow it
-            let before = previous
-            previous = nil
+            // The words before only count if exactly one Space and this word's keys follow each
+            let before = previousWords
+            previousWords = []
             guard !word.isEmpty else { return .pass }
             let wordLayouts = trackedWordLayouts(layouts)
             // Which languages know this word, kept for the next words once this one is decided; a
@@ -256,7 +297,7 @@ public struct Engine: Sendable {
                 guard let wordLayouts else { return .pass }
                 if boundary == .space {
                     finished = (word, wordLayouts.current)
-                    previous = (word, wordLayouts.current)
+                    previousWords = Array((before + [(word, wordLayouts.current)]).suffix(Self.maxPreviousWords))
                     let shown = word.map(wordLayouts.current.character(for:)).joined()
                     erasing = (word, wordLayouts.current, shown.count + 1)
                 }
@@ -265,20 +306,22 @@ public struct Engine: Sendable {
                     disposition: .pass, actions: learned,
                     rewrite: learned.isEmpty ? nil : .made(.learnedFromRetyping, characters: 0))
             }
+            // The words before, nearest first, up to the first one that stays as typed
             var alsoCorrected = 0
-            if let before,
-               let earlier = detector.retroactiveCorrection(
-                   for: before.keys, layouts: ActiveLayouts(current: before.layout, enabled: wordLayouts.enabled),
-                   targetLayoutID: correction.targetLayoutID, exceptions: settings.exceptions)
-                   .map({ accented($0, quietApp: quietApp, layouts: layouts) }) {
-                // Reverting it keeps the earlier word as typed: that is the guess Backspace rejects,
+            for before in before.reversed() {
+                guard let earlier = detector.retroactiveCorrection(
+                    for: before.keys, layouts: ActiveLayouts(current: before.layout, enabled: wordLayouts.enabled),
+                    targetLayoutID: correction.targetLayoutID, exceptions: settings.exceptions)
+                    .map({ accented($0, quietApp: quietApp, layouts: layouts) })
+                else { break }
+                // Reverting it keeps the earliest word as typed: that is the guess Backspace rejects,
                 // while the word detection converted on its own stays correctable
                 correction = Correction(
                     original: earlier.original + " " + correction.original,
                     replacement: earlier.replacement + " " + correction.replacement,
                     targetLayoutID: correction.targetLayoutID, typedWord: earlier.typedWord,
                     isKnownWord: correction.isKnownWord)
-                alsoCorrected = 1
+                alsoCorrected += 1
             }
             known = []
             let actions = correct(correction, activeLayoutID: layouts.current.id, alsoCorrected: alsoCorrected)
@@ -305,7 +348,19 @@ public struct Engine: Sendable {
         else { return [] }
         settings.learnedWords.insert(conversion.typedWord)
         settings.exceptions.remove(conversion.typedWord)
-        return [.recordLearnedWord(conversion.typedWord)]
+        var actions: [Action] = [.recordLearnedWord(conversion.typedWord)]
+        if let opposite = forgetOpposite(of: conversion) { actions.append(.forgetLearnedWord(opposite)) }
+        return actions
+    }
+
+    /// Forgets the learned word `correction` converts into, if there is one: learned both ways, a
+    /// word would flip back and forth. Returns the word forgotten.
+    private mutating func forgetOpposite(of correction: Correction) -> String? {
+        let opposite = Detector.typedWord(in: correction.replacement)
+        for candidate in Set([opposite, LanguageModel.normalize(opposite)]) where candidate != correction.typedWord {
+            if settings.learnedWords.remove(candidate) != nil { return candidate }
+        }
+        return nil
     }
 
     /// The correction with a certain ё, umlaut or accent of its target language restored in the
@@ -351,11 +406,14 @@ public struct Engine: Sendable {
         var correction: Correction
         let boundary: BoundaryKind?
         var wordBefore: (layout: any Layout, keyScripts: [Script?])?
+        // A real word turned into gibberish was converted by mistake, or just this once: not learned
+        let learns: Bool
         if !word.isEmpty {
             guard let wordLayouts = trackedWordLayouts(layouts),
                   let conversion = detector.conversion(for: word, layouts: wordLayouts, recent: recentLayouts),
                   let target = layouts.enabled.first(where: { $0.id == conversion.targetLayoutID })
             else { return .pass }
+            learns = !detector.isRealWordTurnedUnknown(word, layouts: wordLayouts, targetLayoutID: conversion.targetLayoutID)
             // The keys stay the word: on screen they now read as typed on the target layout
             wordBefore = (wordLayouts.current, keyScripts)
             wordLayout = target
@@ -365,6 +423,9 @@ public struct Engine: Sendable {
                   let conversion = detector.conversion(
                       for: finished.keys, layouts: ActiveLayouts(current: finished.layout, enabled: layouts.enabled),
                       recent: recentLayouts) {
+            learns = !detector.isRealWordTurnedUnknown(
+                finished.keys, layouts: ActiveLayouts(current: finished.layout, enabled: layouts.enabled),
+                targetLayoutID: conversion.targetLayoutID)
             (correction, boundary) = (conversion, .space)
         } else {
             return .pass
@@ -373,17 +434,22 @@ public struct Engine: Sendable {
         correction = accented(correction, quietApp: false, layouts: layouts)
         streak = nil
         let switched = layouts.current.id != correction.targetLayoutID
-        revertible = Revertible(
+        var conversion = Revertible(
             correction: correction, kind: .manualConversion, boundary: boundary,
             switchedFrom: switched ? layouts.current.id : nil,
             wasLearned: settings.learnedWords.contains(correction.typedWord),
-            wasException: settings.exceptions.contains(correction.typedWord), wordBefore: wordBefore)
-        settings.learnedWords.insert(correction.typedWord)
-        settings.exceptions.remove(correction.typedWord)
+            wasException: settings.exceptions.contains(correction.typedWord), wordBefore: wordBefore, learned: learns)
 
         var actions = replace(correction.original, with: correction.replacement, boundary: boundary)
         if switched { actions.append(.selectLayout(correction.targetLayoutID)) }
-        actions.append(.recordLearnedWord(correction.typedWord))
+        if learns {
+            settings.learnedWords.insert(correction.typedWord)
+            settings.exceptions.remove(correction.typedWord)
+            actions.append(.recordLearnedWord(correction.typedWord))
+            conversion.forgotOpposite = forgetOpposite(of: correction)
+            if let opposite = conversion.forgotOpposite { actions.append(.forgetLearnedWord(opposite)) }
+        }
+        revertible = conversion
         return Response(
             disposition: .pass, actions: actions,
             rewrite: .made(.manualConversion, characters: correction.replacement.count))
@@ -391,7 +457,9 @@ public struct Engine: Sendable {
 
     /// Restores the original word and boundary and undoes the layout switch. An automatic
     /// correction becomes an exception (and stops being learned); a manual one is undone exactly.
-    private mutating func revert(_ revertible: Revertible) -> [Action] {
+    /// - Parameter confirmedLater: Backspace: the exception and forgetting wait for the next event
+    ///   (`pendingRevert`), and a short word never becomes an exception.
+    private mutating func revert(_ revertible: Revertible, confirmedLater: Bool = false) -> [Action] {
         let correction = revertible.correction
         streak = nil
         var actions = replace(correction.replacement, with: correction.original, boundary: revertible.boundary)
@@ -401,11 +469,21 @@ public struct Engine: Sendable {
             keyScripts = before.keyScripts
         }
         let word = correction.typedWord
-        let keepLearned = revertible.isManual && revertible.wasLearned
+        if confirmedLater {
+            pendingRevert = PendingRevert(
+                word: word, recordsException: word.count > Detector.shortWordLength,
+                forgetsLearnedWord: settings.learnedWords.contains(word))
+            return actions
+        }
+        let keepLearned = revertible.isManual && (revertible.wasLearned || !revertible.learned)
         if !keepLearned, settings.learnedWords.remove(word) != nil {
             actions.append(.forgetLearnedWord(word))
         }
-        if !revertible.isManual || revertible.wasException {
+        if let opposite = revertible.forgotOpposite {
+            settings.learnedWords.insert(opposite)
+            actions.append(.recordLearnedWord(opposite))
+        }
+        if !revertible.isManual || (revertible.wasException && revertible.learned) {
             settings.exceptions.insert(word)
             actions.append(.recordException(word))
         }
@@ -443,7 +521,7 @@ public struct Engine: Sendable {
         streak = nil
         revertible = nil
         finished = nil
-        previous = nil
+        previousWords = []
         erasing = nil
         abandoning = nil
         erased = nil

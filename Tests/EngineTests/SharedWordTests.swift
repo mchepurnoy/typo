@@ -98,7 +98,7 @@ struct SharedWordTests {
             settings: .init(extraLanguages: [.spanish]))
         #expect(lastWord(["tambien", "nino"], extra: [.spanish], engine: &engine) == restored("nino", to: "niño"))
         #expect(engine.handle(.backspace, layouts: layouts)
-            == .swallow([.erase(5), .type("nino"), .pressBoundary(.space), .recordException("nino")],
+            == .swallow([.erase(5), .type("nino"), .pressBoundary(.space)],
                         rewrite: .reverted(.accentRestoration, characters: 4)))
         #expect(lastWord(["tambien", "nino"], extra: [.spanish], engine: &engine) == .pass)
     }

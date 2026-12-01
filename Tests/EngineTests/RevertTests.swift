@@ -28,14 +28,50 @@ private struct Session {
 
 @Suite("Revert and exceptions")
 struct RevertTests {
-    @Test("Backspace right after a correction restores the word and boundary and records an exception")
+    @Test("Backspace right after a correction restores the word and boundary; the exception comes with the next event")
     func revert() {
         var session = Session()
         #expect(session.word("ghbdtn") == .swallow(
             [.erase(6), .type("привет"), .replayBoundary], rewrite: .made(.layoutCorrection, characters: 6)))
         #expect(session.press(.backspace)
-            == .swallow([.erase(7), .type("ghbdtn"), .pressBoundary(.space), .recordException("ghbdtn")],
+            == .swallow([.erase(7), .type("ghbdtn"), .pressBoundary(.space)],
                         rewrite: .reverted(.layoutCorrection, characters: 6)))
+        #expect(session.engine.settings.exceptions.isEmpty)
+        #expect(session.press(.key(Key(code: 7, shift: false))) == Response(
+            disposition: .pass, actions: [.recordException("ghbdtn")]))
+        #expect(session.engine.settings.exceptions == ["ghbdtn"])
+    }
+
+    @Test("Anything but erasing after a revert records the exception", arguments: [
+        InputEvent.boundary(.space), .boundary(.return), .reset(.mouse), .reset(.navigation), .appActivated("com.example"),
+        .hotkey, .passwordField(true),
+    ])
+    func exceptionConfirmed(_ next: InputEvent) {
+        var session = Session()
+        _ = session.word("ghbdtn")
+        _ = session.press(.backspace)
+        #expect(session.press(next).actions.first == .recordException("ghbdtn"))
+        #expect(session.engine.settings.exceptions == ["ghbdtn"])
+    }
+
+    @Test("Erasing right after a revert was editing: no exception", arguments: [InputEvent.backspace, .deleteWord])
+    func editingAfterRevert(_ next: InputEvent) {
+        var session = Session()
+        _ = session.word("ghbdtn")
+        _ = session.press(.backspace)
+        #expect(session.press(next) == .pass)
+        _ = session.press(.reset(.mouse))
+        #expect(session.engine.settings.exceptions.isEmpty)
+        #expect(session.word("ghbdtn") != .pass)
+    }
+
+    @Test("A pause right after a revert records the exception")
+    func pauseAfterRevert() {
+        var session = Session()
+        _ = session.word("ghbdtn")
+        _ = session.press(.backspace)
+        session.engine.settings.isPaused = true
+        #expect(session.press(.key(Key(code: 7, shift: false))).actions == [.recordException("ghbdtn")])
     }
 
     @Test("A reverted word is never corrected again, in any case")
@@ -43,6 +79,7 @@ struct RevertTests {
         var session = Session()
         _ = session.word("ghbdtn")
         _ = session.press(.backspace)
+        _ = session.press(.reset(.mouse))
         #expect(session.word("ghbdtn") == .pass)
         #expect(session.word("Ghbdtn") == .pass)
         #expect(session.engine.settings.exceptions == ["ghbdtn"])
@@ -82,7 +119,7 @@ struct RevertTests {
             [.erase(3), .type("как"), .replayBoundary, .selectLayout(russianPC.id)],
             rewrite: .made(.layoutCorrection, characters: 3)))
         #expect(session.press(.backspace) == .swallow([
-            .erase(4), .type("rfr"), .pressBoundary(.space), .selectLayout(us.id), .recordException("rfr"),
+            .erase(4), .type("rfr"), .pressBoundary(.space), .selectLayout(us.id),
         ], rewrite: .reverted(.layoutCorrection, characters: 3)))
     }
 

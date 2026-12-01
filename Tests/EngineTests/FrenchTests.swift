@@ -100,7 +100,7 @@ struct FrenchTests {
         for key in french.keys(typing: "l'ecole") { _ = engine.handle(.key(key), layouts: layouts) }
         #expect(engine.handle(.boundary(.space), layouts: layouts) == restored("l'ecole", to: "l'école"))
         #expect(engine.handle(.backspace, layouts: layouts)
-            == .swallow([.erase(8), .type("l'ecole"), .pressBoundary(.space), .recordException("l'ecole")],
+            == .swallow([.erase(8), .type("l'ecole"), .pressBoundary(.space)],
                         rewrite: .reverted(.accentRestoration, characters: 7)))
         for key in french.keys(typing: "l'ecole") { _ = engine.handle(.key(key), layouts: layouts) }
         #expect(engine.handle(.boundary(.space), layouts: layouts) == .pass)

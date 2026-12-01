@@ -34,7 +34,7 @@ Replacing a misspelled word with the intended word in the same layout (e.g. `teh
 _Avoid_: typo correction, autocorrect
 
 **Short word**:
-A word of at most two keys; corrected automatically only when the previous word was corrected in the same direction.
+A word of at most two keys; corrected automatically only when the previous word was corrected in the same direction, or along with the word after it (a run of up to three: `f yt ujnjd` → `а не готов`). Never becomes an exception by a revert.
 
 **Skipped word**:
 A word never considered for correction because it looks technical: contains a digit, `@`, `/`, `_`, mixes scripts, or is camelCase.
@@ -44,7 +44,7 @@ A correction the user forces with a hotkey on the last word, regardless of what 
 _Avoid_: force switch
 
 **Revert**:
-Undoing a correction by pressing Backspace or the manual-conversion hotkey immediately after it; restores the original word and records an exception. Pressing the hotkey again right after a manual conversion undoes it exactly instead, recording nothing.
+Undoing a correction by pressing Backspace or the manual-conversion hotkey immediately after it; restores the original word and records an exception. After Backspace the exception is recorded only once the user moves on: erasing on right away means they were editing, and nothing is recorded. Pressing the hotkey again right after a manual conversion undoes it exactly instead, recording nothing.
 _Avoid_: undo, rollback
 
 **Exception**:
@@ -52,8 +52,12 @@ A word that is never corrected again, recorded by a revert or added by hand; the
 _Avoid_: whitelist entry, ignore rule
 
 **Learned word**:
-A word the user converted manually; from then on its keys are corrected automatically, whatever detection says. The opposite of an exception.
+A word the user converted manually; from then on its keys are corrected automatically, whatever detection says. The opposite of an exception. A real word converted into one no lexicon knows is not learned, and learning a word forgets the learned word it converts into.
 _Avoid_: rule, custom correction
+
+**Word check**:
+Settings → Words → Check Words: lists the exceptions and learned words that look wrong (an exception that stops a common correction or looks like a typo, a learned real word, words learned both ways), for the user to remove. Judged by the language models; nothing is removed without the user.
+_Avoid_: cleanup, audit
 
 **Layout switch**:
 Changing the active macOS layout, done only after several consecutive corrections in the same direction (default two), so a single foreign term does not flip the layout.

@@ -48,7 +48,7 @@ Just type. A word is fixed when you press Space, Return or Tab.
 
 | To | Do |
 | --- | --- |
-| Undo a fix | Press **Backspace** right after it. The word comes back and typo never fixes it again. |
+| Undo a fix | Press **Backspace** right after it. The word comes back and, once you type on, typo never fixes it again (keep erasing instead, and it will). |
 | Convert a word typo missed | **Double-tap Shift.** The last word switches layout, and typo learns it. |
 | Pause typo, e.g. for a password | Press and release **⌃⌘** together. Again to resume. |
 | Never touch some app | **Settings → Excluded Apps.** |

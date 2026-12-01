@@ -114,7 +114,7 @@ struct ExtraLanguageTests {
         for key in us.keys(typing: "ninos") { _ = engine.handle(.key(key), layouts: layouts) }
         #expect(engine.handle(.boundary(.space), layouts: layouts) == restored("ninos", to: "niños"))
         #expect(engine.handle(.backspace, layouts: layouts)
-            == .swallow([.erase(6), .type("ninos"), .pressBoundary(.space), .recordException("ninos")],
+            == .swallow([.erase(6), .type("ninos"), .pressBoundary(.space)],
                         rewrite: .reverted(.accentRestoration, characters: 5)))
         for key in us.keys(typing: "ninos") { _ = engine.handle(.key(key), layouts: layouts) }
         #expect(engine.handle(.boundary(.space), layouts: layouts) == .pass)

@@ -96,7 +96,7 @@ struct AccentTests {
         for key in russianPC.keys(typing: "еще") { _ = engine.handle(.key(key), layouts: layouts) }
         _ = engine.handle(.boundary(.space), layouts: layouts)
         #expect(engine.handle(.backspace, layouts: layouts)
-            == .swallow([.erase(4), .type("еще"), .pressBoundary(.space), .recordException("еще")],
+            == .swallow([.erase(4), .type("еще"), .pressBoundary(.space)],
                         rewrite: .reverted(.accentRestoration, characters: 3)))
         for key in russianPC.keys(typing: "еще") { _ = engine.handle(.key(key), layouts: layouts) }
         #expect(engine.handle(.boundary(.space), layouts: layouts) == .pass)
