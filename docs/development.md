@@ -106,6 +106,14 @@ swift test -c release      # also runs the timing tests, which are skipped in de
 
 The `Engine` module (pure Swift, no AppKit/Carbon) holds all correction logic and is covered by scenario tests. The macOS adapter and app shell (`Sources/Typo`) are checked by hand with [`docs/qa-checklist.md`](qa-checklist.md).
 
+## When keys feel stuck
+
+The event tap logs, never with what was typed, what can make keys feel stuck: a key that waited over 100 ms for the main thread, a key that took over 30 ms to handle, a fix whose fence took over 150 ms, a Backspace that took a rewrite back instead of erasing, and tap timeouts. Read them right after it happens:
+
+```sh
+log show --last 30m --predicate 'subsystem == "app.typo.Typo"' --info
+```
+
 ## Language models
 
 Detection uses one language model per supported language (English, Russian, German, Spanish, French) in `LanguageModels/`, built from the Leipzig Corpora Collection (CC BY). To rebuild them (downloads ≈1 GB once):
