@@ -33,7 +33,7 @@ private func perform(_ actions: [Action], rewrite: Rewrite) -> Response {
 @Suite("Manual conversion and learned words")
 struct ManualConversionTests {
     @Test("The hotkey converts the last finished word, short or skipped, and learns it", arguments: [
-        ("b", "и"), ("ghbdtn2", "привет2"), ("plan", "здфт"),
+        ("b", "и"), ("ghbdtn2", "привет2"), ("herb", "руки"),
     ])
     func convertsLastWord(_ typed: String, _ converted: String) {
         var session = Session()
@@ -43,6 +43,36 @@ struct ManualConversionTests {
             .recordLearnedWord(typed),
         ], rewrite: .made(.manualConversion, characters: converted.count)))
         #expect(session.engine.settings.learnedWords.contains(typed))
+    }
+
+    @Test("A real word converted into one no lexicon knows is converted but not learned")
+    func realWordNotLearned() {
+        var session = Session(settings: .init(exceptions: ["plan"]))
+        #expect(session.word("plan") == .pass)
+        #expect(session.press(.hotkey) == perform([
+            .erase(5), .type("здфт"), .pressBoundary(.space), .selectLayout(russianPC.id),
+        ], rewrite: .made(.manualConversion, characters: 4)))
+        #expect(session.engine.settings.learnedWords.isEmpty)
+        #expect(session.engine.settings.exceptions == ["plan"])
+        // Toggled back: restored as it was, nothing recorded
+        #expect(session.press(.hotkey) == perform([
+            .erase(5), .type("plan"), .pressBoundary(.space), .selectLayout(us.id),
+        ], rewrite: .reverted(.manualConversion, characters: 4)))
+        #expect(session.engine.settings.learnedWords.isEmpty)
+        #expect(session.engine.settings.exceptions == ["plan"])
+    }
+
+    @Test("Learning a word forgets the learned word it converts into, and toggling back restores it")
+    func learningForgetsOpposite() {
+        var session = Session(settings: .init(learnedWords: ["руки"]))
+        _ = session.word("herb")
+        #expect(session.press(.hotkey) == perform([
+            .erase(5), .type("руки"), .pressBoundary(.space), .selectLayout(russianPC.id),
+            .recordLearnedWord("herb"), .forgetLearnedWord("руки"),
+        ], rewrite: .made(.manualConversion, characters: 4)))
+        #expect(session.engine.settings.learnedWords == ["herb"])
+        #expect(session.press(.hotkey).actions.contains(.recordLearnedWord("руки")))
+        #expect(session.engine.settings.learnedWords == ["руки"])
     }
 
     @Test("The hotkey converts the word being typed")
@@ -98,16 +128,27 @@ struct ManualConversionTests {
             [.erase(4), .type("Здфт"), .replayBoundary], rewrite: .made(.layoutCorrection, characters: 4)))
     }
 
-    @Test("Reverting a learned word's correction unlearns it and makes it an exception")
+    @Test("Reverting a learned word's correction unlearns it and makes it an exception once the user moves on")
     func learnedBecomesException() {
+        var session = Session(settings: .init(learnedWords: ["plan"]))
+        _ = session.word("plan")
+        #expect(session.press(.backspace) == .swallow([
+            .erase(5), .type("plan"), .pressBoundary(.space),
+        ], rewrite: .reverted(.layoutCorrection, characters: 4)))
+        #expect(session.press(.reset(.mouse)).actions == [.forgetLearnedWord("plan"), .recordException("plan")])
+        #expect(session.engine.settings.learnedWords.isEmpty)
+        #expect(session.engine.settings.exceptions == ["plan"])
+        #expect(session.word("plan") == .pass)
+    }
+
+    @Test("A short learned word reverted is unlearned but never becomes an exception")
+    func shortLearnedWordReverted() {
         var session = Session(settings: .init(learnedWords: ["b"]))
         _ = session.word("b")
-        #expect(session.press(.backspace) == .swallow([
-            .erase(2), .type("b"), .pressBoundary(.space), .forgetLearnedWord("b"), .recordException("b"),
-        ], rewrite: .reverted(.layoutCorrection, characters: 1)))
+        #expect(session.press(.backspace).actions == [.erase(2), .type("b"), .pressBoundary(.space)])
+        #expect(session.press(.reset(.mouse)).actions == [.forgetLearnedWord("b")])
         #expect(session.engine.settings.learnedWords.isEmpty)
-        #expect(session.engine.settings.exceptions == ["b"])
-        #expect(session.word("b") == .pass)
+        #expect(session.engine.settings.exceptions.isEmpty)
     }
 
     @Test("Learning a word removes it from the exceptions")

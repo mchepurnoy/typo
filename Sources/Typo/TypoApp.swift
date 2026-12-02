@@ -89,6 +89,8 @@ final class Status {
     var problem: String?
     /// Codes of supported languages whose model could not be loaded; they take no part in corrections.
     var missingLanguages: [String] = []
+    /// The language models once loaded, for checking words in the settings.
+    var languageModels: [LanguageModel] = []
     /// The menu-bar icon is briefly filled after a correction.
     private(set) var isFlashing = false
     @ObservationIgnored private var flashEnd: Task<Void, Never>?
@@ -151,6 +153,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }.value
             let loaded = Set(models.map(\.language))
             status.missingLanguages = Language.allCases.filter { !loaded.contains($0) }.map(\.rawValue)
+            status.languageModels = models
             let spellChecker = SystemSpellChecker()
             spellChecker.warmUp()
             let monitor = KeyboardMonitor(

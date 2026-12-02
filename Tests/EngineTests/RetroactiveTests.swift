@@ -78,14 +78,16 @@ struct RetroactiveTests {
             [.erase(6), .type("привет"), .replayBoundary], rewrite: .made(.layoutCorrection, characters: 6)))
     }
 
-    @Test("Backspace right after restores both words and keeps the earlier one as typed from now on")
+    @Test("Backspace right after restores both words; a short earlier word never becomes an exception")
     func revert() {
         var session = Session()
         _ = session.word("yt")
         _ = session.word("ghbdtn")
         #expect(session.press(.backspace)
-            == .swallow([.erase(10), .type("yt ghbdtn"), .pressBoundary(.space), .recordException("yt")],
+            == .swallow([.erase(10), .type("yt ghbdtn"), .pressBoundary(.space)],
                         rewrite: .reverted(.layoutCorrection, characters: 9)))
+        #expect(session.press(.reset(.mouse)) == .pass)
+        #expect(session.engine.settings.exceptions.isEmpty)
     }
 
     @Test("Two spaces, or a fixed typo, between the words prevent it")
@@ -114,13 +116,33 @@ struct RetroactiveTests {
             [.erase(6), .type("привет"), .replayBoundary], rewrite: .made(.layoutCorrection, characters: 6)))
     }
 
-    @Test("Only the word right before is looked at: z yt ghbdtn → z не привет")
-    func oneWordBack() {
+    @Test("A run of short words goes along: z yt ghbdtn → я не привет, f yt ujnjd → а не готов")
+    func shortWordRun() {
         var session = Session()
         _ = session.word("z")
         _ = session.word("yt")
         #expect(session.word("ghbdtn") == .swallow(
-            [.erase(9), .type("не привет"), .replayBoundary], rewrite: .made(.layoutCorrection, characters: 9)))
+            [.erase(11), .type("я не привет"), .replayBoundary], rewrite: .made(.layoutCorrection, characters: 11)))
+
+        var two = Session()
+        _ = two.word("f")
+        _ = two.word("yt")
+        #expect(two.word("ujnjd") == .swallow(
+            [.erase(10), .type("а не готов"), .replayBoundary], rewrite: .made(.layoutCorrection, characters: 10)))
+    }
+
+    @Test("At most three words back, and the run stops at a word that stays: herb f rfr → herb а как")
+    func runLimits() {
+        var known = Session()
+        _ = known.word("herb")
+        _ = known.word("f")
+        #expect(known.word("rfr") == .swallow(
+            [.erase(5), .type("а как"), .replayBoundary], rewrite: .made(.layoutCorrection, characters: 5)))
+
+        var four = Session()
+        for short in ["b", "f", "z", "yt"] { _ = four.word(short) }
+        #expect(four.word("ujnjd") == .swallow(
+            [.erase(12), .type("а я не готов"), .replayBoundary], rewrite: .made(.layoutCorrection, characters: 12)))
     }
 }
 

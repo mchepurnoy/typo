@@ -110,14 +110,29 @@ TRANSLATIONS = {
     "Add a word": "Добавить слово",
     "Add": "Добавить",
     "Exceptions": "Исключения",
-    "Kept as typed, never converted. Backspace right after a correction adds the word here.":
-        "Остаются как набраны и никогда не переводятся. Backspace сразу после исправления добавляет слово сюда.",
+    "Kept as typed, never converted. Backspace right after a correction adds the word here once you type on.":
+        "Остаются как набраны и никогда не переводятся. Backspace сразу после исправления добавляет слово сюда, "
+        "когда вы продолжаете печатать.",
     "None yet": "Пока нет",
     "Learned words": "Выученные слова",
     "Always converted. Converting a word with the hotkey adds it here.":
         "Переводятся всегда. Перевод слова горячей клавишей добавляет его сюда.",
     "Not converted to %@": "Не переводится в «%@»",
     "Remove": "Удалить",
+    "Check Words…": "Проверить слова…",
+    "Check Words": "Проверка слов",
+    "Checking…": "Проверка…",
+    "These words look wrong. Untick the ones to keep.":
+        "Эти слова выглядят неправильно. Снимите отметку с тех, что нужно оставить.",
+    "Nothing to remove: your exceptions and learned words look right.":
+        "Удалять нечего: исключения и выученные слова выглядят правильно.",
+    "Exception that stops a correction to a common word": "Исключение, которое мешает исправить частое слово",
+    "Exception that looks like a typo of “%@”": "Исключение, похожее на опечатку в «%@»",
+    "Learned, but a real word: spoiled each time you type it":
+        "Выучено, но это настоящее слово: портится каждый раз, когда вы его пишете",
+    "Learned both ways: the two undo each other": "Выучено в обе стороны: правила отменяют друг друга",
+    "Remove (%lld)": "Удалить (%lld)",
+    "Cancel": "Отменить",
     # Settings: Excluded Apps
     "Typo works in every app.": "Typo работает во всех приложениях.",
     "Add App…": "Добавить приложение…",

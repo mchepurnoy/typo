@@ -28,6 +28,11 @@ final class KeyboardMonitor {
     private static let timeoutLimit = 3
     private static let timeoutWindow: UInt64 = 60_000_000_000
     private static let backOff: TimeInterval = 60
+    /// Diagnostics (logged at notice level, never with what was typed, ADR 0003): a key that waited
+    /// this long for the main thread, took this long to handle, or a fix whose fence took this long.
+    private static let slowWait: UInt64 = 100_000_000
+    private static let slowHandling: UInt64 = 30_000_000
+    private static let slowFence: UInt64 = 150_000_000
 
 
     private var engine: Engine
@@ -45,6 +50,8 @@ final class KeyboardMonitor {
     /// The fence the current fix waits for; `nil` when no fix is in flight.
     private var awaitedFence: UInt32?
     private var fenceTimer: Timer?
+    /// When the awaited fence was posted, in uptime nanoseconds.
+    private var fencePostedAt: UInt64 = 0
     /// Events that arrived while a fix was in flight, with their type, in order.
     private var deferred: [(type: CGEventType, event: CGEvent)] = []
     /// A layout switch requested by a fix, made once the pipeline is idle.
@@ -164,7 +171,13 @@ final class KeyboardMonitor {
             tapDisabled(byTimeout: type == .tapDisabledByTimeout)
             return true
         case _ where tag & ~0xFFFF_FFFF == Self.fenceTag:
-            if UInt32(truncatingIfNeeded: tag) == awaitedFence { finishFix() }
+            if UInt32(truncatingIfNeeded: tag) == awaitedFence {
+                let waited = DispatchTime.now().uptimeNanoseconds - fencePostedAt
+                if waited > Self.slowFence {
+                    log.notice("a fix's fence took \(waited / 1_000_000) ms to come back; \(self.deferred.count) events held")
+                }
+                finishFix()
+            }
             return false
         case _ where tag == Self.syntheticTag:
             return true
@@ -182,9 +195,36 @@ final class KeyboardMonitor {
             handleModifier(event)
             return true
         case .keyDown:
+            let started = DispatchTime.now().uptimeNanoseconds
+            defer { noteLatency(of: event, handlingStartedAt: started) }
             return keyDown(event)
         default:
             return true
+        }
+    }
+
+    /// Logs a key that waited long for the main thread (which the tap shares with the spell checker
+    /// and the settings window) or took long to handle: what makes keys feel stuck.
+    private func noteLatency(of event: CGEvent, handlingStartedAt started: UInt64) {
+        let took = DispatchTime.now().uptimeNanoseconds - started
+        if took > Self.slowHandling { log.notice("handling a key took \(took / 1_000_000) ms") }
+        // Event timestamps are uptime in mach ticks, or nanoseconds (ticks are nanoseconds on
+        // Intel): ticks are always below the ticks now, nanoseconds above them on Apple silicon
+        let timestamp = event.timestamp
+        let ticksNow = mach_absolute_time()
+        let nanosecondsNow = clock_gettime_nsec_np(CLOCK_UPTIME_RAW)
+        let waited: UInt64
+        if timestamp > 0, timestamp <= ticksNow {
+            var timebase = mach_timebase_info_data_t()
+            mach_timebase_info(&timebase)
+            waited = (ticksNow - timestamp) * UInt64(timebase.numer) / UInt64(max(timebase.denom, 1))
+        } else if timestamp > ticksNow, timestamp <= nanosecondsNow {
+            waited = nanosecondsNow - timestamp
+        } else {
+            return
+        }
+        if waited > Self.slowWait, waited < 60_000_000_000 {
+            log.notice("a key waited \(waited / 1_000_000) ms before Typo saw it")
         }
     }
 
@@ -328,6 +368,10 @@ final class KeyboardMonitor {
         }
         if actions.contains(where: { if case .type = $0 { true } else { false } }) { onRewrite?() }
         if let rewrite = response.rewrite { onRewriteReport?(rewrite) }
+        if case .reverted(let kind, _) = response.rewrite, response.disposition == .swallow {
+            // Looks like a Backspace that did not erase: worth knowing when Backspace "sticks"
+            log.notice("Backspace took back a \(kind.rawValue, privacy: .public) instead of erasing")
+        }
         if posted {
             postFence()
         } else if awaitedFence == nil, deferred.isEmpty {
@@ -338,6 +382,7 @@ final class KeyboardMonitor {
     private func postFence() {
         fenceSequence &+= 1
         awaitedFence = fenceSequence
+        fencePostedAt = DispatchTime.now().uptimeNanoseconds
         if let fence = CGEvent(keyboardEventSource: eventSource, virtualKey: Self.fenceKeyCode, keyDown: false) {
             fence.flags = []
             fence.setIntegerValueField(.eventSourceUserData, value: Self.fenceTag | Int64(fenceSequence))

@@ -263,6 +263,73 @@ struct Detector {
     /// after the fact.
     static let retroactiveLead = 1.0
 
+    /// Whether the word, typed in the right layout, is a real word that its re-reading under
+    /// `targetLayoutID` turns into one no lexicon knows (`сохранять` → `cj[hfyznm`): a conversion
+    /// not worth learning. Only for words of at least `minimumRealWordLength` letters: short ones
+    /// are often deliberate shortcuts (`сш` → `ci`).
+    func isRealWordTurnedUnknown(_ word: [Key], layouts: ActiveLayouts, targetLayoutID: String) -> Bool {
+        guard let readings = readings(of: word, layouts: layouts, recent: [:]),
+              readings.typed.count >= Self.minimumRealWordLength,
+              readings.sourceModels.contains(where: { $0.frequency(of: readings.typed) != nil }),
+              let target = layouts.enabled.first(where: { $0.id == targetLayoutID }),
+              let targetScript = target.language?.script
+        else { return false }
+        let reread = Self.core(word.map(target.character(for:)))
+        return !models.values.contains { $0.language.script == targetScript && $0.frequency(of: reread) != nil }
+    }
+
+    /// Below this many letters a word that converts into gibberish may still be a deliberate shortcut.
+    static let minimumRealWordLength = 4
+
+    /// The word the user most likely meant, if `word` (typed in the right layout, known to no
+    /// lexicon of its languages) looks like a slip of it (`скоор` → `скоро`) or a word cut off by one or
+    /// two letters (`сегодн` → `сегодня`). For checking exceptions, so no spell checker is asked.
+    func intendedWord(for word: [Key], layouts: ActiveLayouts) -> String? {
+        guard let readings = readings(of: word, layouts: layouts, recent: [:]), !readings.sourceModels.isEmpty
+        else { return nil }
+        let typed = readings.typed
+        guard typed.count >= 3, typed.allSatisfy({ $0.isLetter && $0.isLowercase }),
+              !readings.sourceModels.contains(where: { $0.frequency(of: typed) != nil })
+        else { return nil }
+        let keys = Array(word[Self.coreRange(word.map(layouts.current.character(for:)))])
+        guard keys.count == typed.count else { return nil }
+        var alphabet: [Character] = []
+        var vowels = Set<Character>()
+        for model in readings.sourceModels {
+            alphabet += Self.alphabet(model.language).filter { !alphabet.contains($0) }
+            vowels.formUnion(Self.vowels(model.language))
+        }
+        func frequency(_ candidate: String) -> Double? {
+            readings.sourceModels.compactMap { $0.frequency(of: candidate) }.max()
+        }
+        var candidates: [String: Double] = [:]
+        func consider(_ candidate: String, minimum: Double) {
+            if let value = frequency(candidate), value >= minimum, value > candidates[candidate] ?? -.infinity {
+                candidates[candidate] = value
+            }
+        }
+        Self.forEachSlip(of: typed, keys: keys, layout: layouts.current, alphabet: alphabet, vowels: vowels) {
+            consider($0, minimum: Self.spellingFixMinimumFrequency(length: typed.count))
+        }
+        // A word cut off: a Space typed before its last letters
+        if typed.count >= 4 {
+            for first in alphabet {
+                consider(typed + String(first), minimum: Self.cutOffMinimumFrequency)
+                for second in alphabet { consider(typed + String(first) + String(second), minimum: Self.cutOffMinimumFrequency) }
+            }
+        }
+        return candidates.max { $0.value < $1.value }?.key
+    }
+
+    /// How common a word must be to explain a typed word as that word cut off.
+    static let cutOffMinimumFrequency = 4.0
+
+    /// The word inside `text` without the punctuation around it, lowercased: what an exception or a
+    /// learned word records for it.
+    static func typedWord(in text: String) -> String {
+        core(text.map(String.init)).lowercased()
+    }
+
     /// The word re-read under the other script's layout, whatever detection would say: for manual
     /// conversion and learned words. `nil` only when the word cannot be re-read (a dead key, no
     /// supported layout of another script).

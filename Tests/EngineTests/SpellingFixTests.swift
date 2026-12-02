@@ -104,7 +104,7 @@ struct SpellingFixTests {
         for key in us.keys(typing: "teh") { _ = engine.handle(.key(key), layouts: layouts) }
         _ = engine.handle(.boundary(.space), layouts: layouts)
         #expect(engine.handle(.backspace, layouts: layouts)
-            == .swallow([.erase(4), .type("teh"), .pressBoundary(.space), .recordException("teh")],
+            == .swallow([.erase(4), .type("teh"), .pressBoundary(.space)],
                         rewrite: .reverted(.spellingFix, characters: 3)))
         for key in us.keys(typing: "teh") { _ = engine.handle(.key(key), layouts: layouts) }
         #expect(engine.handle(.boundary(.space), layouts: layouts) == .pass)

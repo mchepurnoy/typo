@@ -18,7 +18,7 @@ struct SettingsView: View {
         TabView {
             GeneralTab(settings: settings, pauseHotkey: pauseHotkey, launchAtLogin: launchAtLogin, updater: updater)
                 .tabItem { Label("General", systemImage: "gearshape") }
-            WordsTab(settings: settings)
+            WordsTab(settings: settings, languageModels: status.languageModels)
                 .tabItem { Label("Words", systemImage: "text.badge.checkmark") }
             ExcludedAppsTab(settings: settings)
                 .tabItem { Label("Excluded Apps", systemImage: "nosign") }
@@ -156,7 +156,9 @@ private struct WordsTab: View {
     private static let shownFirst = 50
 
     let settings: SettingsStore
+    let languageModels: [LanguageModel]
     @State private var shown = WordList.exceptions
+    @State private var checksWords = false
     @State private var search = ""
     @State private var showsAll = false
     @State private var conversion = WordConversion(layouts: [])
@@ -173,8 +175,12 @@ private struct WordsTab: View {
             }
             .pickerStyle(.segmented)
             .labelsHidden()
-            TextField("Search", text: $search)
-                .textFieldStyle(.roundedBorder)
+            HStack {
+                TextField("Search", text: $search)
+                    .textFieldStyle(.roundedBorder)
+                Button("Check Words…") { checksWords = true }
+                    .disabled(languageModels.isEmpty || (settings.exceptions.isEmpty && settings.learnedWords.isEmpty))
+            }
 
             List {
                 // A List is lazy: with "Show all", only the rows scrolled to are made
@@ -197,7 +203,7 @@ private struct WordsTab: View {
 
             if shown == .exceptions {
                 AddWordField(settings: settings)
-                Text("Kept as typed, never converted. Backspace right after a correction adds the word here.")
+                Text("Kept as typed, never converted. Backspace right after a correction adds the word here once you type on.")
                     .font(.caption).foregroundStyle(.secondary)
             } else {
                 Text("Always converted. Converting a word with the hotkey adds it here.")
@@ -213,6 +219,9 @@ private struct WordsTab: View {
         .onChange(of: settings.exceptions) { exceptions = listed(settings.exceptions, by: conversion) }
         .onChange(of: settings.learnedWords) { learnedWords = listed(settings.learnedWords, by: conversion) }
         .onChange(of: shown) { showsAll = false }
+        .sheet(isPresented: $checksWords) {
+            CheckWordsSheet(settings: settings, languageModels: languageModels)
+        }
     }
 
     /// The words whose typed form or conversion contains the search, ignoring case.
@@ -235,6 +244,100 @@ private struct WordsTab: View {
 
     private func remove(_ word: String) {
         if shown == .exceptions { settings.removeException(word) } else { settings.forgetLearnedWord(word) }
+    }
+}
+
+/// The exceptions and learned words that look wrong, all ticked; Remove removes the ticked ones.
+private struct CheckWordsSheet: View {
+    let settings: SettingsStore
+    let languageModels: [LanguageModel]
+    @Environment(\.dismiss) private var dismiss
+    /// `nil` while checking.
+    @State private var suggestions: [WordCheck.Suggestion]?
+    @State private var kept: Set<WordCheck.Suggestion.ID> = []
+
+    private var ticked: [WordCheck.Suggestion] { (suggestions ?? []).filter { !kept.contains($0.id) } }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Check Words").font(.headline)
+            if let suggestions, suggestions.isEmpty {
+                Text("Nothing to remove: your exceptions and learned words look right.")
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            } else if let suggestions {
+                Text("These words look wrong. Untick the ones to keep.").foregroundStyle(.secondary)
+                List(suggestions) { suggestion in
+                    Toggle(isOn: Binding(
+                        get: { !kept.contains(suggestion.id) },
+                        set: { if $0 { kept.remove(suggestion.id) } else { kept.insert(suggestion.id) } })
+                    ) {
+                        SuggestionRow(suggestion: suggestion)
+                    }
+                }
+                .listStyle(.bordered(alternatesRowBackgrounds: true))
+            } else {
+                ProgressView("Checking…").frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+            HStack {
+                Spacer()
+                Button("Cancel") { dismiss() }
+                    .keyboardShortcut(.cancelAction)
+                Button("Remove (\(ticked.count))", action: remove)
+                    .keyboardShortcut(.defaultAction)
+                    .disabled(ticked.isEmpty)
+            }
+        }
+        .padding()
+        .frame(width: 500, height: 380)
+        .task { await check() }
+    }
+
+    /// Off the main thread: thousands of words take a moment.
+    private func check() async {
+        let check = WordCheck(languageModels: languageModels, extraLanguages: settings.extraLanguages)
+        let (exceptions, learnedWords) = (settings.exceptions, settings.learnedWords)
+        let layouts = SystemLayouts.enabled()
+        suggestions = await Task.detached(priority: .userInitiated) {
+            check.suggestions(exceptions: exceptions, learnedWords: learnedWords, layouts: layouts)
+        }.value
+    }
+
+    private func remove() {
+        for suggestion in ticked {
+            if suggestion.isException {
+                settings.removeException(suggestion.word)
+            } else {
+                settings.forgetLearnedWord(suggestion.word)
+            }
+        }
+        dismiss()
+    }
+}
+
+private struct SuggestionRow: View {
+    let suggestion: WordCheck.Suggestion
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            HStack {
+                Text(suggestion.word)
+                if let conversion = suggestion.conversion {
+                    Image(systemName: "arrow.right").foregroundStyle(.tertiary)
+                    Text(conversion).foregroundStyle(.secondary)
+                }
+            }
+            reason.font(.caption).foregroundStyle(.secondary)
+        }
+    }
+
+    private var reason: Text {
+        switch suggestion.reason {
+        case .stopsCorrection: Text("Exception that stops a correction to a common word")
+        case .typo(let intended): Text("Exception that looks like a typo of “\(intended)”")
+        case .realWordLearned: Text("Learned, but a real word: spoiled each time you type it")
+        case .learnedBothWays: Text("Learned both ways: the two undo each other")
+        }
     }
 }
 
