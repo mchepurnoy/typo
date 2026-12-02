@@ -2,11 +2,11 @@
 
 Each release's notes: `scripts/package-release.sh` publishes the section headed with the version from `Support/Info.plist` on GitHub Releases and in the update window. Write them for people who use Typo.
 
-## 0.6.0
+## 0.5.1
 
-- **Check Words.** Settings → Words → **Check Words…** lists the exceptions and learned words that look wrong, with the reason for each: an exception that stops Typo from fixing a common word (`rfr` → `как`, `yt` → `не`), an exception that is just a typo (`работае`, `дял`), a real word learned by mistake (`обновлять` → `j,yjdkznm`), or two words learned both ways. Untick what you want to keep and press Remove.
+- **Check Words.** Settings → Words → **Check Words…** lists the exceptions and learned words that look wrong, with the reason for each: an exception that stops Typo from fixing a common word (`rfr` → `как`, `yt` → `не`), an exception that is just a typo (`сегодн`, `скоор`), a real word learned by mistake (`сохранять` → `cj[hfyznm`), or two words learned both ways. Untick what you want to keep and press Remove.
 - Backspace right after a fix still takes it back, but Typo now remembers the word as an exception only once you type on. If you keep erasing, you were editing, and nothing is remembered. Short words like `f` or `yt` never become exceptions this way.
-- Converting a real word with the hotkey (`обновлять` → `j,yjdkznm`) now converts it just this once instead of doing it every time. Learning a word also forgets the opposite rule, so a word no longer flips back and forth.
+- Converting a real word with the hotkey (`сохранять` → `cj[hfyznm`) now converts it just this once instead of doing it every time. Learning a word also forgets the opposite rule, so a word no longer flips back and forth.
 - A run of short words is fixed together with the word after it: `f yt ujnjd` → `а не готов`, up to three words back.
 - If keys ever feel stuck, Typo now logs how long they waited (never what you typed), to help find the cause.
 

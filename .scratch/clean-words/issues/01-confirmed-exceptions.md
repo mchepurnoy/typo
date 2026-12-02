@@ -7,7 +7,7 @@
 **Status:** done
 
 - [x] `rfr␣` → `как␣`, Backspace, next word: `rfr` becomes an exception with that next event
-- [x] `работае␣` → `работает␣`, Backspace, Backspace: no exception
+- [x] `ghbdtn␣` → `привет␣`, Backspace, Backspace: no exception
 - [x] `yt ghbdtn␣` → `не привет␣`, Backspace: no exception (`yt` is short)
 - [x] The hotkey right after a correction reverts it and records the exception at once
 - [x] Pause, an app switch or a click right after a revert records the exception

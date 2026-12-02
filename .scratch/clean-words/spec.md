@@ -2,22 +2,22 @@
 
 Status: done
 
-Decided with the maintainer on 2026-12-01, after auditing one real profile after ~2 months of use: 164 exceptions, 283 learned words.
+Decided with the maintainer on 2026-12-01, after auditing a real profile after a couple of months of use. The examples below are illustrative, not taken from it.
 
 ## Problem
 
-- **Exceptions block real corrections.** 42 exceptions were wrong-layout words whose conversion is a common word: `yt` (не), `gj` (по), `jn` (от), `jyb` (они), `rfr` (как), `vyt` (мне), `flvbybcnhfnjh` (администратор). Typo never fixes them again. Because `f` and `rfr` were exceptions, `f rfr` stayed half-fixed instead of becoming `а как`.
-- **Exceptions full of typos and cut-off words**: `работае`, `почем`, `должн`, `дял`, `полсе`, about 50 of them.
-- **Learned words that are real words as typed**: `обновлять`, `форматов`. They are turned into `j,yjdkznm` every time they are typed correctly.
-- **Learned words both ways**: `обновлять` and `j,yjdkznm` both learned, so the word flips back and forth.
+- **Exceptions block real corrections.** About a quarter of the exceptions were wrong-layout words whose conversion is a common word, such as `xnj` (что), `ntrcn` (текст), `cgfcb,j` (спасибо). Typo never fixes them again. With `f` and `rfr` as exceptions, `f rfr` stays half-fixed instead of becoming `а как`.
+- **Exceptions full of typos and cut-off words**, about a third of them, such as `сегодн`, `скоор`, `чтоьы`.
+- **Learned words that are real words as typed**, such as `сохранять`: it is turned into `cj[hfyznm` every time it is typed correctly.
+- **Learned words both ways**: `сохранять` and `cj[hfyznm` both learned, so the word flips back and forth.
 
-Most of it comes from one place: Backspace right after a rewrite takes it back **and records an exception at once**. But Backspace right after a word is also how people edit: add an ending after a Space typed mid-word (`работае␣` → spelling fix `работает` → Backspace → `работае` becomes an exception), remove the Space before `-то`, or fix a typo by hand. The rest comes from the manual-conversion hotkey pressed by accident on a correct word, which learns it.
+Most of it comes from one place: Backspace right after a rewrite takes it back **and records an exception at once**. But Backspace right after a word is also how people edit: add an ending after a Space typed mid-word (the spelling fix completes the cut-off word, Backspace takes it back, and the cut-off becomes an exception), remove the Space before `-то`, or fix a typo by hand. The rest comes from the manual-conversion hotkey pressed by accident on a correct word, which learns it.
 
 ## Decisions
 
 1. **An exception is recorded once the user moves on** (01). Backspace still takes a rewrite back at once. The exception is recorded with the next event, unless that event erases (Backspace, ⌥⌫/⌘⌫): erasing right after a revert means the user was editing. A learned word the revert would forget is forgotten on the same terms. The hotkey revert is a deliberate "no" and records the exception at once, as before.
 2. **Short words never become exceptions by a revert** (01). They are only corrected when the words around them say so, so a wrong guess is a guess in that context, not a word to give up on. They can still be added by hand.
-3. **A manual conversion of a real word into gibberish is made but not learned** (02). Known in its own language's lexicon as typed, unknown in the target language: `обновлять` → `j,yjdkznm` converts once. Learning a word also forgets the learned word it converts to, so a pair never flips (02).
+3. **A manual conversion of a real word into gibberish is made but not learned** (02). Known in its own language's lexicon as typed, unknown in the target language: `сохранять` → `cj[hfyznm` converts once. Learning a word also forgets the learned word it converts to, so a pair never flips (02).
 4. **Check words** (03). A button in Settings → Words lists the exceptions and learned words that look wrong, each with its reason, all ticked; "Remove" removes the ticked ones. Decided by the bundled language models, no LLM: the reasons must be explainable and the check instant and offline. Nothing is removed without the user. Reasons:
    - an exception that stops a correction (its conversion is a common word);
    - an exception that is a typo or a cut-off of a word (removing it only lets the spelling fix work again);

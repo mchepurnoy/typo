@@ -264,7 +264,7 @@ struct Detector {
     static let retroactiveLead = 1.0
 
     /// Whether the word, typed in the right layout, is a real word that its re-reading under
-    /// `targetLayoutID` turns into one no lexicon knows (`обновлять` → `j,yjdkznm`): a conversion
+    /// `targetLayoutID` turns into one no lexicon knows (`сохранять` → `cj[hfyznm`): a conversion
     /// not worth learning. Only for words of at least `minimumRealWordLength` letters: short ones
     /// are often deliberate shortcuts (`сш` → `ci`).
     func isRealWordTurnedUnknown(_ word: [Key], layouts: ActiveLayouts, targetLayoutID: String) -> Bool {
@@ -282,8 +282,8 @@ struct Detector {
     static let minimumRealWordLength = 4
 
     /// The word the user most likely meant, if `word` (typed in the right layout, known to no
-    /// lexicon of its languages) looks like a slip of it (`дял` → `для`) or a word cut off by one or
-    /// two letters (`работае` → `работает`). For checking exceptions, so no spell checker is asked.
+    /// lexicon of its languages) looks like a slip of it (`скоор` → `скоро`) or a word cut off by one or
+    /// two letters (`сегодн` → `сегодня`). For checking exceptions, so no spell checker is asked.
     func intendedWord(for word: [Key], layouts: ActiveLayouts) -> String? {
         guard let readings = readings(of: word, layouts: layouts, recent: [:]), !readings.sourceModels.isEmpty
         else { return nil }

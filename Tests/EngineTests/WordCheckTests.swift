@@ -14,10 +14,10 @@ private func check(exceptions: [String] = [], learned: [String] = []) -> [String
 struct WordCheckTests {
     @Test("An exception whose conversion is a common word stops a correction")
     func stopsCorrection() {
-        let found = check(exceptions: ["rfr", "yt", "jyb", "flvbybcnhfnjh", "туеадшч"])
+        let found = check(exceptions: ["rfr", "yt", "xnj", "cgfcb,j", "туеадшч"])
         #expect(found == [
-            "rfr": .stopsCorrection, "yt": .stopsCorrection, "jyb": .stopsCorrection,
-            "flvbybcnhfnjh": .stopsCorrection, "туеадшч": .stopsCorrection,
+            "rfr": .stopsCorrection, "yt": .stopsCorrection, "xnj": .stopsCorrection,
+            "cgfcb,j": .stopsCorrection, "туеадшч": .stopsCorrection,
         ])
     }
 
@@ -28,19 +28,20 @@ struct WordCheckTests {
 
     @Test("An exception that is a typo or a cut-off word is suggested with the word meant")
     func typos() {
-        let found = check(exceptions: ["работае", "дял", "ошибк", "полсе"])
-        #expect(found["дял"] == .typo(of: "для"))
-        #expect(found["полсе"] == .typo(of: "после"))
-        // The most common word one slip or two letters away: "работае" may be "работе" or "работает"
-        for word in ["работае", "ошибк"] {
+        let found = check(exceptions: ["сегодн", "скоор", "ошибк", "чтоьы"])
+        #expect(found["скоор"] == .typo(of: "скоро"))
+        #expect(found["чтоьы"] == .typo(of: "чтобы"))
+        #expect(found["сегодн"] == .typo(of: "сегодня"))
+        // The most common word one slip or two letters away: "ошибк" may be "ошибка" or "ошибки"
+        for word in ["ошибк"] {
             if case .typo = found[word] {} else { Issue.record("\(word): \(String(describing: found[word]))") }
         }
     }
 
     @Test("A real word learned into gibberish is suggested; shortcuts and real conversions are not")
     func learnedRealWords() {
-        #expect(check(learned: ["обновлять", "форматов", "ghbdtn", "z", "сш", "nfr"]) == [
-            "обновлять": .realWordLearned, "форматов": .realWordLearned,
+        #expect(check(learned: ["сохранять", "документов", "ghbdtn", "z", "сш", "nfr"]) == [
+            "сохранять": .realWordLearned, "документов": .realWordLearned,
         ])
     }
 
@@ -48,15 +49,15 @@ struct WordCheckTests {
     func learnedBothWays() {
         #expect(check(learned: ["руки", "herb"]) == ["руки": .learnedBothWays])
         // When one of them is a real word turned to gibberish, that one goes
-        #expect(check(learned: ["j,yjdkznm", "обновлять"]) == ["обновлять": .realWordLearned])
+        #expect(check(learned: ["cj[hfyznm", "сохранять"]) == ["сохранять": .realWordLearned])
     }
 
     @Test("Suggestions come newest first, exceptions before learned words, with their conversion")
     func order() {
         let suggestions = WordCheck(languageModels: BundledModels.all)
-            .suggestions(exceptions: ["yt", "rfr"], learnedWords: ["обновлять"], layouts: [us, russianPC])
-        #expect(suggestions.map(\.word) == ["rfr", "yt", "обновлять"])
-        #expect(suggestions.map(\.conversion) == ["как", "не", "j,yjdkznm"])
+            .suggestions(exceptions: ["yt", "rfr"], learnedWords: ["сохранять"], layouts: [us, russianPC])
+        #expect(suggestions.map(\.word) == ["rfr", "yt", "сохранять"])
+        #expect(suggestions.map(\.conversion) == ["как", "не", "cj[hfyznm"])
         #expect(suggestions.map(\.isException) == [true, true, false])
     }
 }

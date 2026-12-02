@@ -126,7 +126,7 @@ Type as fast as you can, without pausing at the spaces. Nothing may be lost, dup
 | `yt ghbdtn␣` → `не привет `, then ⌫ and a click → `yt ghbdtn `, and `yt` is not an exception | | | | | |
 
 - [ ] Quit and relaunch typo: a word reverted before (`ghbdtn`) is still left alone (`defaults read app.typo.Typo.dev exceptions` lists it)
-- [ ] Check Words: with exceptions `rfr`, `работае`, `jwt` and learned `обновлять`, Settings → Words → Check Words… lists `rfr`, `работае` and `обновлять` with their reasons, all ticked; unticking `работае` and Remove (2) removes the other two only. With nothing wrong, the sheet says so
+- [ ] Check Words: with exceptions `rfr`, `сегодн`, `jwt` and learned `сохранять`, Settings → Words → Check Words… lists `rfr`, `сегодн` and `сохранять` with their reasons, all ticked; unticking `сегодн` and Remove (2) removes the other two only. With nothing wrong, the sheet says so
 
 ## Manual conversion and learned words
 
@@ -137,7 +137,7 @@ Type as fast as you can, without pausing at the spaces. Nothing may be lost, dup
 | Double-tap Shift twice after `b␣` → back to `b ` and the layout back to U.S. | | | | | |
 | `ghbdtn␣` (auto-corrected) then double-tap Shift → `ghbdtn ` (revert) | | | | | |
 | After converting `b` by hand, typing `b␣` again later → `и ` | | | | | |
-| `обновлять␣` on Russian then double-tap Shift → `j,yjdkznm `, and `обновлять` is not in Learned words | | | | | |
+| `сохранять␣` on Russian then double-tap Shift → `cj[hfyznm `, and `сохранять` is not in Learned words | | | | | |
 | Typing capitals (`Hello World`, Shift held while typing) never triggers a conversion | | | | | |
 
 | Learning by retyping: type a word typo misses on U.S. (e.g. `cutythbhetv␣`), erase it with ⌫ (word and space), switch with ⌃Space, type `сгенерируем␣` → Settings → Words shows `cutythbhetv → сгенерируем`, and the next `cutythbhetv␣` is converted | | | | | |
