@@ -76,10 +76,10 @@ kbd {
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; color: var(--text); }
 .brand:hover { text-decoration: none; }
 .brand img { width: 30px; height: 30px; }
-.top nav { display: flex; gap: 20px; margin-left: auto; font-size: 15px; }
+.top nav { display: flex; align-items: center; gap: 20px; margin-left: auto; font-size: 15px; line-height: 1; }
 .top nav a { color: var(--muted); }
 .top nav a:hover { color: var(--text); text-decoration: none; }
-.lang { font-size: 14px; border: 1px solid var(--line); border-radius: 8px; padding: 3px 9px; color: var(--muted); }
+.lang { font-size: 14px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; color: var(--muted); }
 @media (max-width: 720px) { .top nav .hide-sm { display: none; } }
 
 /* Buttons */

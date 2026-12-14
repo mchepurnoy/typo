@@ -55,7 +55,7 @@ body::before {
     radial-gradient(34vmax 34vmax at 88% 18%, var(--blob-b), transparent 62%),
     radial-gradient(42vmax 42vmax at 75% 88%, var(--blob-c), transparent 62%),
     radial-gradient(30vmax 30vmax at 8% 78%, var(--blob-d), transparent 62%);
-  filter: blur(30px);
+  transform: translateZ(0);
 }
 
 /* Glass surfaces */
@@ -158,3 +158,16 @@ code { background: var(--glass-strong); border-color: var(--line); border-radius
 .year b { background: var(--hl); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .statbox td:last-child b { color: var(--accent); }
 .acc-text b { background: var(--hl); -webkit-background-clip: text; background-clip: text; color: transparent; width: fit-content; }
+
+/* Navigation: denser and lightly blurred, on its own layer, so scrolling text behind it doesn't shimmer */
+.top {
+  background: rgb(250 250 252 / 82%);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transform: translateZ(0);
+  will-change: transform;
+}
+@media (prefers-color-scheme: dark) {
+  .top { background: rgb(22 22 28 / 82%); }
+}
+.top nav a { line-height: 1; }
