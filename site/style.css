@@ -248,7 +248,7 @@ section[id] { scroll-margin-top: 60px; }
 .statbox tbody th { text-align: left; font-size: 17px; }
 .statbox td b { font-size: clamp(20px, 2.6vw, 30px); font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .statbox td:last-child b { color: var(--accent); }
-.statbox figcaption { padding: 4px 20px 18px; font-size: 14px; color: var(--muted); }
+.statbox table { margin-bottom: 10px; }
 .year { display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 28px; text-align: center; border-radius: var(--radius); position: relative; }
 .year b { font-size: clamp(56px, 8vw, 96px); line-height: 1; letter-spacing: -0.05em; font-weight: 700; white-space: nowrap; }
 .year span { font-size: 19px; }
