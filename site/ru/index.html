@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>typo — исправляет слова, набранные не в той раскладке, на macOS</title>
+  <meta name="description" content="Набрали ghbdtn, нажали пробел, получили привет. typo — бесплатное приложение с открытым кодом для macOS: исправляет слова, набранные не в той раскладке, без интернета и без слежки.">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="../">
+  <link rel="alternate" hreflang="ru" href="./">
+  <meta property="og:title" content="typo — каждое слово в нужной раскладке">
+  <meta property="og:description" content="Набрали ghbdtn, нажали пробел, получили привет. Бесплатно, открытый код, без интернета, нативно для macOS.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../app.js" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="../assets/icon.svg" alt="">typo</a>
+    <nav>
+      <a class="hide-sm" href="#features">Возможности</a>
+      <a class="hide-sm" href="#why-now">Зачем сейчас</a>
+      <a class="hide-sm" href="#privacy">Приватность</a>
+      <a class="hide-sm" href="#faq">Вопросы</a>
+      <a href="https://github.com/mchepurnoy/typo">GitHub</a>
+      <a class="lang" href="../" hreflang="en" lang="en">EN</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <img class="icon" src="../assets/icon.svg" alt="Иконка typo">
+    <h1>Не та раскладка? Слово всё равно правильное.</h1>
+    <p class="lead">typo исправляет слова, набранные не в той раскладке, на macOS. Набрали <code>ghbdtn</code>, нажали пробел — получили <code>привет</code>. Бесплатно, с открытым кодом, без интернета.</p>
+    <div class="cta">
+      <a class="btn btn-primary" data-download href="https://github.com/mchepurnoy/typo/releases/latest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>
+        Скачать для macOS
+      </a>
+      <a class="btn btn-ghost" href="https://github.com/mchepurnoy/typo">Исходный код на GitHub</a>
+    </div>
+    <p class="meta"><span data-version-wrap hidden>Версия <span data-version></span> · </span>Бесплатно · macOS 14+ · Apple silicon и Intel · подписано и нотаризовано Apple</p>
+
+    <div class="demo" aria-label="Анимированный пример: typo исправляет слова">
+      <div class="demo-bar"><i></i><i></i><i></i><span>любое приложение</span></div>
+      <div class="demo-body">
+        <div class="demo-line" aria-hidden="true"></div>
+        <div class="demo-note" aria-live="polite"></div>
+      </div>
+    </div>
+    <script type="application/json" id="demo-data">
+      [
+        { "words": [["ghbdtn", "привет"], ["rfr", "как"], ["ltkf", "дела"]], "note": "Набрано не в той раскладке — исправлено по пробелу. После двух таких слов подряд typo сам переключит раскладку." },
+        { "words": [["нужно", null], ["gthtpfgecnb", "перезапусти"], ["тпштч", "nginx"]], "note": "Технические слова возвращаются латиницей, а раскладка остаётся русской." },
+        { "words": [["превет", "привет"], ["всем", null], ["еще", "ещё"]], "note": "Опечатки в правильной раскладке тоже исправляются, а ё ставится там, где она точно нужна." },
+        { "words": [["teh", "the"], ["quick", null], ["fox", null]], "note": "По-английски, по-немецки, по-испански и по-французски тоже." }
+      ]
+    </script>
+  </div>
+</section>
+
+<section id="features" class="soft">
+  <div class="wrap">
+    <p class="eyebrow">Возможности</p>
+    <h2>Просто печатайте. typo проверяет каждое слово по пробелу.</h2>
+    <p class="sub">Если слово имеет смысл только в другой раскладке, typo перепечатает его там. Решение занимает меньше миллисекунды, принимается на вашем Mac, и всё остальное время typo не мешает.</p>
+
+    <div class="stats">
+      <div class="stat"><b>&gt;99%</b><span>слов, набранных не в той раскладке, исправляются</span><small>на новостных текстах, которых модели не видели</small></div>
+      <div class="stat"><b>&lt;1 на 10 000</b><span>правильно набранных слов задевается по ошибке</span><small>на тех же текстах</small></div>
+      <div class="stat"><b>&lt;1 мс</b><span>на слово, полностью офлайн</span><small>без сети и облачных моделей</small></div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Не та раскладка — исправлено</h3>
+        <p>Русский, английский, немецкий, испанский и французский. Участвует любая раскладка этих языков, включённая в macOS.</p>
+        <p class="ex"><span class="from">ghbdtn</span> → <span class="to">привет</span> · <span class="from">руддщ</span> → <span class="to">hello</span></p>
+      </div>
+      <div class="card">
+        <h3>Не трогает технические слова</h3>
+        <p>Ссылки, пути, команды, <code>camelCase</code> и слова с цифрами не меняются никогда. Техническое слово посреди русского текста возвращается латиницей.</p>
+        <p class="ex"><span class="from">тпштч</span> → <span class="to">nginx</span> · <span class="from">згырув</span> → <span class="to">pushed</span></p>
+      </div>
+      <div class="card">
+        <h3>Опечатки и диакритика</h3>
+        <p>Исправляет опечатки в правильной раскладке и возвращает ё, умлауты и акценты там, где они точно нужны, даже без немецкой или испанской раскладки.</p>
+        <p class="ex"><span class="from">превет</span> → <span class="to">привет</span> · <span class="from">ninos</span> → <span class="to">niños</span></p>
+      </div>
+      <div class="card">
+        <h3>Учится у вас</h3>
+        <p>Отмените исправление клавишей Backspace — и typo больше не тронет это слово. Пропустил слово — дважды нажмите Shift, и typo его запомнит.</p>
+      </div>
+      <div class="card">
+        <h3>Сам переключает раскладку</h3>
+        <p>После двух слов подряд не в той раскладке typo переключает источник ввода, и остаток фразы набирается правильно.</p>
+      </div>
+      <div class="card">
+        <h3>Нативный и лёгкий</h3>
+        <p>Небольшое приложение на Swift в строке меню. Без аккаунта, без Electron, без подписки. Обновляется с GitHub Releases, если вы разрешите.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why-now">
+  <div class="wrap">
+    <p class="eyebrow">Зачем сейчас</p>
+    <h2>Вы весь день пишете нейросетям. Там опечатки обходятся дороже.</h2>
+    <p class="sub">Запросы к ChatGPT, Claude или Copilot считаются и ограничиваются в токенах. Абракадабра из чужой раскладки и слова с опечатками разбиваются на больше токенов, чем задуманные слова, и модели их хуже понимают.</p>
+    <div class="stats">
+      <div class="stat"><b>≈2×</b><span>токенов у русского текста, набранного в английской раскладке</span><small>токенизатор GPT-4o и новее, 3000 слов новостей: 5157 → 10 746 <sup>1</sup></small></div>
+      <div class="stat"><b>+15%</b><span>токенов, когда с ошибкой примерно каждое девятое слово</span><small>английские новости, оба актуальных токенизатора OpenAI <sup>1, 4</sup></small></div>
+      <div class="stat"><b>82% → 75%</b><span>у GPT-4o mini на стандартном тесте знаний, если опечатки в 5% слов</span><small>MMLU, Suresh et al. 2026 <sup>2, 3</sup></small></div>
+    </div>
+    <div class="tokens">
+      <div class="card">
+        <h3>Одно слово</h3>
+        <div class="tok-row"><span class="to">the</span><em>1 токен</em></div>
+        <div class="tok-row"><span class="from">teh</span><em>2 токена</em></div>
+        <div class="tok-row"><span class="to">authentication</span><em>1 токен</em></div>
+        <div class="tok-row"><span class="from">authetnication</span><em>4 токена</em></div>
+      </div>
+      <div class="card">
+        <h3>Один запрос</h3>
+        <div class="tok-row"><span class="to">привет, как дела? надо перезапустить сервер</span><em>11 токенов</em></div>
+        <div class="tok-row"><span class="from">ghbdtn, rfr ltkf? yflj gthtpfgecnbnm cthdth</span><em>25 токенов</em></div>
+      </div>
+    </div>
+    <p class="tip">Сами по себе лишние входные токены стоят немного. Дороже обходится то, что модель тратит на расшифровку, худший ответ и повторный запрос. typo исправляет слово прямо при наборе, в любом приложении: в окне чата, в IDE, в терминале с агентом.</p>
+    <div class="sources">Источники и методика:
+      <ol>
+        <li>Наш замер токенизатором OpenAI <code>tiktoken</code> (<code>o200k_base</code>, <code>cl100k_base</code>): <a href="https://github.com/mchepurnoy/typo/blob/main/docs/research/0004-typos-and-llm-tokens.md">методика и полные таблицы</a>.</li>
+        <li>Suresh et al., <a href="https://arxiv.org/abs/2606.26396">At the Edge of Understanding</a>, arXiv 2606.26396 (2026), §4.2.</li>
+        <li>MulTypo, <a href="https://arxiv.org/abs/2510.09536">arXiv 2510.09536</a> (ACL 2026): при 10% опечаток 18 открытых моделей теряют 4–10% точности, на 12 языках, включая русский.</li>
+        <li><a href="https://github.com/autumninthecloud/mis-token">mis-token</a>: 15% слов с ошибками → на 14–15% больше токенов.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap">
+    <p class="eyebrow">Как это выглядит</p>
+    <h2>В терминале, посреди фразы.</h2>
+    <p class="sub">Раскладка всё время русская. typo исправляет то, что предназначалось для другой раскладки, и оставляет <code>nginx</code> латиницей.</p>
+    <figure class="shot"><img src="../assets/demo.gif" width="760" height="264" loading="lazy" alt="typo в терминале: ghbdtn превращается в привет; в русской фразе gthtpfgecnb становится перезапусти, а тпштч — nginx; згырув становится pushed"></figure>
+  </div>
+</section>
+
+<section id="use">
+  <div class="wrap">
+    <p class="eyebrow">Как пользоваться</p>
+    <h2>Четыре вещи, которые стоит знать.</h2>
+    <p class="sub">Слово исправляется, когда вы нажимаете пробел, Return или Tab. Остальное — по желанию.</p>
+    <table>
+      <thead><tr><th>Чтобы</th><th>Сделайте</th></tr></thead>
+      <tbody>
+        <tr><td>Отменить исправление</td><td>Сразу нажмите <kbd>⌫</kbd>. Слово вернётся, и как только вы продолжите печатать, typo больше никогда его не исправит.</td></tr>
+        <tr><td>Исправить пропущенное слово</td><td>Дважды нажмите <kbd>⇧</kbd>. Последнее слово сменит раскладку, и typo его запомнит.</td></tr>
+        <tr><td>Поставить typo на паузу</td><td>Нажмите и отпустите <kbd>⌃</kbd><kbd>⌘</kbd> вместе. Ещё раз — чтобы продолжить.</td></tr>
+        <tr><td>Не трогать какое-то приложение</td><td>Настройки → Исключённые приложения.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="privacy" class="soft">
+  <div class="wrap">
+    <p class="eyebrow">Приватность</p>
+    <h2>Видит каждую клавишу. Хранит одно слово.</h2>
+    <p class="sub">Клавиатурной утилите нужно доверять, поэтому у typo открытый код, и хранит он как можно меньше.</p>
+    <div class="grid grid-4">
+      <div class="card"><h3>Что вы печатаете</h3><p>Только текущее слово, в памяти. Никогда — на диске, в логах или в сети.</p></div>
+      <div class="card"><h3>На диске</h3><p>Ваши настройки, исключения, выученные слова и счётчики исправлений по дням за 8 недель — без самих слов.</p></div>
+      <div class="card"><h3>Сеть</h3><p>Только проверка обновлений на GitHub, если вы разрешите. О вас ничего не отправляется.</p></div>
+      <div class="card"><h3>Пароли</h3><p>Поля паролей пропускаются полностью: ни исправлений, ни обучения, ничего не запоминается.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <p class="eyebrow">Установка</p>
+    <h2>Две минуты, два разрешения.</h2>
+    <div class="steps">
+      <div class="card step"><h3>Скачайте</h3><p>Возьмите zip из <a data-download href="https://github.com/mchepurnoy/typo/releases/latest">последнего релиза</a>, распакуйте и перетащите Typo.app в «Программы».</p></div>
+      <div class="card step"><h3>Разрешите</h3><p>Окно настройки само откроет нужные страницы Системных настроек: «Мониторинг ввода», чтобы видеть, что вы печатаете, и «Универсальный доступ», чтобы заменить слово.</p></div>
+      <div class="card step"><h3>Печатайте</h3><p>Включите обе раскладки в Системных настройках → Клавиатура → Источники ввода, например ABC и «Русская – ПК». Готово.</p></div>
+    </div>
+    <p class="tip">Совет: там же, в Источниках ввода, выключите <b>«Автоматически переключаться на источник ввода документа»</b>. Иначе macOS будет отменять переключения раскладки, которые делает typo.</p>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="wrap">
+    <p class="eyebrow">Честно</p>
+    <h2>Чего typo пока не умеет.</h2>
+    <div class="grid">
+      <div class="card"><h3>Французские акценты на русской раскладке</h3><p>На французской AZERTY буквы é, è, ç и à стоят на клавишах, которые в русской раскладке печатают цифры, поэтому такие слова, набранные по-русски, typo не трогает.</p></div>
+      <div class="card"><h3>Пароли в терминале</h3><p>Запросы <code>sudo</code> и <code>ssh</code> для macOS — обычный текст. Включите в терминале Secure Keyboard Entry или добавьте его в исключения.</p></div>
+      <div class="card"><h3>Другие системы и языки</h3><p>Только macOS 14 и новее и пять языков: русский, английский, немецкий, испанский, французский. Слова переключаются только между латиницей и кириллицей.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="soft">
+  <div class="wrap">
+    <p class="eyebrow">Вопросы</p>
+    <h2>Частые вопросы</h2>
+    <details><summary>Это правда бесплатно?</summary><p>Да. typo распространяется с открытым кодом под GPLv3: без аккаунта, подписки, рекламы и платных версий.</p></details>
+    <details><summary>Он куда-то отправляет то, что я печатаю?</summary><p>Нет. Все решения принимаются на вашем Mac небольшими языковыми моделями, которые идут вместе с приложением. Единственное обращение в сеть — необязательная проверка обновлений на GitHub Releases. Весь код можно прочитать.</p></details>
+    <details><summary>Это ИИ?</summary><p>Не облачный. Для каждого языка есть компактная статистическая модель того, насколько слово правдоподобно. Она работает локально, быстрее миллисекунды, и интернет ей не нужен.</p></details>
+    <details><summary>Какие языки и раскладки?</summary><p>Русский, английский, немецкий, испанский и французский — на любой раскладке этих языков, включённой в macOS. Немецкие, испанские и французские акценты можно восстанавливать и на раскладке U.S.</p></details>
+    <details><summary>Он не испортит мне код и команды?</summary><p>Ссылки, пути, команды, <code>camelCase</code> и слова с цифрами не меняются никогда, а любое приложение можно исключить. Если typo всё же ошибся, Backspace отменит исправление, и typo это запомнит.</p></details>
+    <details><summary>Чем он отличается от Punto Switcher?</summary><p>Идея та же: вы печатаете, раскладка позаботится о себе сама. typo — с открытым кодом, работает полностью офлайн, нативный для Apple silicon и Intel и аккуратен с техническими словами посреди фразы.</p></details>
+    <details><summary>Зачем ему «Мониторинг ввода» и «Универсальный доступ»?</summary><p>Мониторинг ввода нужен, чтобы видеть клавиши текущего слова, Универсальный доступ — чтобы заменить слово. Без обоих он работать не может и включается сразу, как только оба выданы.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Хватит перепечатывать. Просто печатайте.</h2>
+    <p class="sub">macOS 14 или новее, Apple silicon и Intel.</p>
+    <div class="cta">
+      <a class="btn btn-primary" data-download href="https://github.com/mchepurnoy/typo/releases/latest">Скачать для macOS</a>
+      <a class="btn btn-ghost" href="https://github.com/mchepurnoy/typo/blob/main/CHANGELOG.md">Что нового</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>typo · свободное ПО под <a href="https://github.com/mchepurnoy/typo/blob/main/LICENSE">GPLv3</a></span>
+    <span><a href="https://github.com/mchepurnoy/typo">GitHub</a> · <a href="https://github.com/mchepurnoy/typo/issues">Сообщить о проблеме</a> · <a href="https://github.com/mchepurnoy/typo/releases">Релизы</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
