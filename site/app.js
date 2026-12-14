@@ -15,6 +15,34 @@
     })
     .catch(() => { /* keep the links to the releases page */ });
 
+  // Time saved: the numbers count up once, when they scroll into view. The page holds the final values,
+  // so without JS or with reduced motion nothing changes.
+  const ru = document.documentElement.lang.startsWith('ru');
+  const number = new Intl.NumberFormat(ru ? 'ru-RU' : 'en-US');
+  const formats = {
+    count: (n) => number.format(n),
+    minutes: (m) => (m < 60 ? `≈ ${m} ${ru ? 'мин' : 'min'}` : `≈ ${Math.floor(m / 60)} ${ru ? 'ч' : 'h'} ${m % 60} ${ru ? 'мин' : 'min'}`),
+    hours: (h) => `≈ ${h} ${ru ? 'ч' : 'h'}`,
+  };
+  const counters = document.querySelectorAll('[data-count], [data-minutes], [data-hours]');
+  if (counters.length && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const run = (el) => {
+      const kind = Object.keys(formats).find((k) => el.dataset[k] !== undefined);
+      const target = Number(el.dataset[kind]);
+      const start = performance.now();
+      const step = (now) => {
+        const t = Math.min(1, (now - start) / 1400);
+        el.textContent = formats[kind](Math.round(target * (1 - (1 - t) ** 3)));
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    const seen = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { seen.unobserve(e.target); run(e.target); }
+    }, { threshold: 0.6 });
+    counters.forEach((el) => seen.observe(el));
+  }
+
   // Typing demo. Each scene is a list of [typed, fixed] words; fixed is null for words left alone.
   const data = document.getElementById('demo-data');
   const line = document.querySelector('.demo-line');

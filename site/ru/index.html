@@ -12,7 +12,7 @@
   <meta property="og:description" content="Набрали ghbdtn, нажали пробел, получили привет. Бесплатно, открытый код, без интернета, нативно для macOS.">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="../style.css">
-  <script src="../themes/preview.js"></script>
+  <link rel="stylesheet" href="../glass.css">
   <script src="../app.js" defer></script>
 </head>
 <body>
@@ -140,7 +140,46 @@
   </div>
 </section>
 
-<section id="why-now" class="soft">
+<section id="time" class="soft">
+  <div class="wrap">
+    <p class="eyebrow">Экономия времени</p>
+    <h2>1509 слов за месяц. <span class="hl">Ни одно не пришлось перепечатывать.</span></h2>
+    <p class="sub">Настоящие цифры с Mac разработчика — так их показала Статистика в настройках typo 14 декабря 2026. typo считает исправления, но не сами слова.</p>
+
+    <div class="time-grid">
+      <figure class="statbox" aria-label="Статистика">
+        <div class="demo-bar"><i></i><i></i><i></i><span>Статистика</span></div>
+        <table>
+          <thead><tr><th></th><th>Сегодня</th><th>7 дней</th><th>30 дней</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Исправлено слов</th><td><b data-count="173">173</b></td><td><b data-count="345">345</b></td><td><b data-count="1509">1 509</b></td></tr>
+            <tr><th scope="row">Сэкономлено</th><td><b data-minutes="10">≈ 10 мин</b></td><td><b data-minutes="20">≈ 20 мин</b></td><td><b data-minutes="83">≈ 1 ч 23 мин</b></td></tr>
+          </tbody>
+        </table>
+        <figcaption>Сэкономленное время — оценка: заметить ошибку, стереть слово и набрать его заново.</figcaption>
+      </figure>
+
+      <div class="year">
+        <b data-hours="17">≈ 17 ч</b>
+        <span>в год при таком темпе</span>
+        <small>1 ч 23 мин за 30 дней, перенесённые на 12 месяцев. Ваши цифры — в Настройках → Статистика.</small>
+      </div>
+    </div>
+
+    <div class="cost">
+      <h3>Что экономит одно исправление</h3>
+      <div class="cost-bar" role="img" aria-label="Исправить ghbdtn вручную: заметить 1,5 с, стереть 0,6 с, переключить раскладку 0,4 с, набрать заново 1,5 с — около 4 секунд">
+        <span style="--s: 1.5">Заметить<b>1,5 с</b></span>
+        <span style="--s: 0.6">Стереть<b>0,6 с</b></span>
+        <span style="--s: 0.4">Сменить раскладку<b>0,4 с</b></span>
+        <span style="--s: 1.5">Набрать 6 букв<b>1,5 с</b></span>
+      </div>
+      <p>Исправить <code>ghbdtn</code> вручную — около 4 секунд по оценке самого typo, при средней скорости 240 знаков в минуту. Исправление, отменённое клавишей Backspace, засчитывается в минус 2 секунды.</p>
+    </div>
+  </div>
+</section>
+
+<section id="why-now">
   <div class="wrap">
     <p class="eyebrow">Зачем сейчас</p>
     <h2>Вы весь день пишете нейросетям. Там опечатки обходятся дороже.</h2>
@@ -176,7 +215,7 @@
   </div>
 </section>
 
-<section>
+<section class="soft">
   <div class="wrap">
     <p class="eyebrow">Как это выглядит</p>
     <h2>В терминале, посреди фразы.</h2>
@@ -185,7 +224,7 @@
   </div>
 </section>
 
-<section id="use" class="soft">
+<section id="use">
   <div class="wrap">
     <p class="eyebrow">Как пользоваться</p>
     <h2>Четыре вещи, которые стоит знать.</h2>
@@ -202,7 +241,7 @@
   </div>
 </section>
 
-<section id="privacy">
+<section id="privacy" class="soft">
   <div class="wrap">
     <p class="eyebrow">Приватность</p>
     <h2>Видит каждую клавишу. Хранит одно слово.</h2>
@@ -216,7 +255,7 @@
   </div>
 </section>
 
-<section id="install" class="soft">
+<section id="install">
   <div class="wrap">
     <p class="eyebrow">Установка</p>
     <h2>Две минуты, два разрешения.</h2>
@@ -229,7 +268,7 @@
   </div>
 </section>
 
-<section id="limits">
+<section id="limits" class="soft">
   <div class="wrap">
     <p class="eyebrow">Честно</p>
     <h2>Чего typo пока не умеет.</h2>
@@ -241,7 +280,7 @@
   </div>
 </section>
 
-<section id="faq" class="soft">
+<section id="faq">
   <div class="wrap">
     <p class="eyebrow">Вопросы</p>
     <h2>Частые вопросы</h2>

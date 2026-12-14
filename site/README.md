@@ -1,8 +1,8 @@
 # typo landing page
 
-A static page, no build step: `index.html` (English), `ru/index.html` (Russian), `style.css`, `app.js` and `assets/`. All links are relative, so the same files work at `https://mchepurnoy.github.io/typo/` and at the root of a custom domain.
+A static page, no build step: `index.html` (English), `ru/index.html` (Russian), `style.css` (layout), `glass.css` (the look: translucent panels over soft colour fields), `app.js` and `assets/`. All links are relative, so the same files work at `https://mchepurnoy.github.io/typo/` and at the root of a custom domain.
 
-`app.js` does two things: plays the typing demo (scenes are the JSON in each page's `#demo-data`) and asks the GitHub API for the latest release, to show its version and point the download buttons at its zip. If that request fails, the buttons keep linking to the releases page.
+`app.js` does three things: plays the typing demo (scenes are the JSON in each page's `#demo-data`), counts up the Time saved numbers when they scroll into view (the final values are in the HTML), and asks the GitHub API for the latest release, to show its version and point the download buttons at its zip. If that request fails, the buttons keep linking to the releases page.
 
 ## Preview
 
@@ -35,3 +35,7 @@ With an Actions deploy there is no `CNAME` file to commit: the domain lives in t
 3. Repo **Settings → Pages → Custom domain**: enter it, wait for the DNS check, then tick **Enforce HTTPS**.
 
 After that, `mchepurnoy.github.io/typo/` redirects to the domain. Consider pointing the repo's website field and README's download line at it too.
+
+## Time saved numbers
+
+The Time saved section shows the developer's own Settings → Statistics from 14 December 2026. To refresh them, edit the `data-count`, `data-minutes` and `data-hours` values and the text beside them in both pages, and the date in the section's subtitle. The per-fix breakdown mirrors `Statistics.Cost` in `Sources/Engine/Statistics.swift`; change both together.

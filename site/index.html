@@ -12,7 +12,7 @@
   <meta property="og:description" content="Type ghbdtn, press Space, get привет. Free, open source, offline, native macOS.">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="style.css">
-  <script src="themes/preview.js"></script>
+  <link rel="stylesheet" href="glass.css">
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -140,7 +140,46 @@
   </div>
 </section>
 
-<section id="why-now" class="soft">
+<section id="time" class="soft">
+  <div class="wrap">
+    <p class="eyebrow">Time saved</p>
+    <h2>1,509 words in a month. <span class="hl">None of them retyped.</span></h2>
+    <p class="sub">Real numbers from the developer’s own Mac, as typo’s Settings → Statistics showed them on 14 December 2026. typo counts its fixes, never the words.</p>
+
+    <div class="time-grid">
+      <figure class="statbox" aria-label="Statistics">
+        <div class="demo-bar"><i></i><i></i><i></i><span>Statistics</span></div>
+        <table>
+          <thead><tr><th></th><th>Today</th><th>7 days</th><th>30 days</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Words fixed</th><td><b data-count="173">173</b></td><td><b data-count="345">345</b></td><td><b data-count="1509">1,509</b></td></tr>
+            <tr><th scope="row">Time saved</th><td><b data-minutes="10">≈ 10 min</b></td><td><b data-minutes="20">≈ 20 min</b></td><td><b data-minutes="83">≈ 1 h 23 min</b></td></tr>
+          </tbody>
+        </table>
+        <figcaption>Time saved is an estimate: noticing a mistake, erasing the word and typing it again.</figcaption>
+      </figure>
+
+      <div class="year">
+        <b data-hours="17">≈ 17 h</b>
+        <span>a year, at this pace</span>
+        <small>1 h 23 min in 30 days, carried over 12 months. Your numbers are in Settings → Statistics.</small>
+      </div>
+    </div>
+
+    <div class="cost">
+      <h3>What one fix saves</h3>
+      <div class="cost-bar" role="img" aria-label="Fixing ghbdtn by hand: noticing 1.5 s, erasing 0.6 s, switching the layout 0.4 s, retyping 1.5 s: about 4 seconds">
+        <span style="--s: 1.5">Notice<b>1.5 s</b></span>
+        <span style="--s: 0.6">Erase<b>0.6 s</b></span>
+        <span style="--s: 0.4">Switch layout<b>0.4 s</b></span>
+        <span style="--s: 1.5">Retype 6 letters<b>1.5 s</b></span>
+      </div>
+      <p>Fixing <code>ghbdtn</code> by hand takes about 4 seconds, by typo’s own estimate, at an average 240 characters a minute. A fix you take back with Backspace counts 2 seconds against it.</p>
+    </div>
+  </div>
+</section>
+
+<section id="why-now">
   <div class="wrap">
     <p class="eyebrow">Why now</p>
     <h2>You type to AI all day. Typos cost you there.</h2>
@@ -176,7 +215,7 @@
   </div>
 </section>
 
-<section>
+<section class="soft">
   <div class="wrap">
     <p class="eyebrow">See it</p>
     <h2>In a terminal, mid-sentence.</h2>
@@ -185,7 +224,7 @@
   </div>
 </section>
 
-<section id="use" class="soft">
+<section id="use">
   <div class="wrap">
     <p class="eyebrow">Use</p>
     <h2>Four things to know.</h2>
@@ -202,7 +241,7 @@
   </div>
 </section>
 
-<section id="privacy">
+<section id="privacy" class="soft">
   <div class="wrap">
     <p class="eyebrow">Privacy</p>
     <h2>It sees every key. It keeps one word.</h2>
@@ -216,7 +255,7 @@
   </div>
 </section>
 
-<section id="install" class="soft">
+<section id="install">
   <div class="wrap">
     <p class="eyebrow">Install</p>
     <h2>Two minutes, two permissions.</h2>
@@ -229,7 +268,7 @@
   </div>
 </section>
 
-<section id="limits">
+<section id="limits" class="soft">
   <div class="wrap">
     <p class="eyebrow">Honestly</p>
     <h2>What typo can't do yet.</h2>
@@ -241,7 +280,7 @@
   </div>
 </section>
 
-<section id="faq" class="soft">
+<section id="faq">
   <div class="wrap">
     <p class="eyebrow">FAQ</p>
     <h2>Questions</h2>
