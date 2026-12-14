@@ -59,7 +59,7 @@ body::before {
 }
 
 /* Glass surfaces */
-.top, .card, .stat, .flow-box, .demo, table, details, .tip, .pill, .btn-ghost, .shot, .statbox, .year, .cost {
+.top, .card, .stat, .flow-box, .demo, table, details, .tip, .pill, .btn-ghost, .shot, .statbox, .year, .cost, .acc {
   background: var(--glass);
   -webkit-backdrop-filter: blur(28px) saturate(180%);
   backdrop-filter: blur(28px) saturate(180%);
@@ -67,13 +67,13 @@ body::before {
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 55%), var(--glass-shadow);
 }
 @media (prefers-color-scheme: dark) {
-  .top, .card, .stat, .flow-box, .demo, table, details, .tip, .pill, .btn-ghost, .shot, .statbox, .year, .cost {
+  .top, .card, .stat, .flow-box, .demo, table, details, .tip, .pill, .btn-ghost, .shot, .statbox, .year, .cost, .acc {
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%), var(--glass-shadow);
   }
 }
 .card, .stat, .flow-box { position: relative; }
 /* specular rim: brighter on the top-left edge, like light catching glass */
-.card::after, .stat::after, .flow-box::after, .demo::after, .statbox::after, .year::after, .cost::after {
+.card::after, .stat::after, .flow-box::after, .demo::after, .statbox::after, .year::after, .cost::after, .acc::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
   background: linear-gradient(140deg, rgb(255 255 255 / 90%), rgb(255 255 255 / 0%) 35%, rgb(255 255 255 / 0%) 70%, rgb(255 255 255 / 45%));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -157,3 +157,4 @@ code { background: var(--glass-strong); border-color: var(--line); border-radius
 .statbox table { background: transparent !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 .year b { background: var(--hl); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .statbox td:last-child b { color: var(--accent); }
+.acc-text b { background: var(--hl); -webkit-background-clip: text; background-clip: text; color: transparent; width: fit-content; }

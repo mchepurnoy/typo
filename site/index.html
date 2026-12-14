@@ -102,10 +102,22 @@
     <h2>Just type. typo checks every word on Space.</h2>
     <p class="sub">If a word only makes sense in your other layout, typo retypes it there. It decides in under a millisecond, on your Mac, and stays out of the way the rest of the time.</p>
 
-    <div class="stats">
-      <div class="stat"><b>&gt;99%</b><span>of words typed in the wrong layout are fixed</span><small>on news text the models have never seen</small></div>
-      <div class="stat"><b>&lt;1 in 10,000</b><span>words typed right are touched by mistake</span><small>same test set</small></div>
-      <div class="stat"><b>&lt;1 ms</b><span>per word, fully offline</span><small>no network, no cloud model</small></div>
+    <div class="accuracy">
+      <div class="acc">
+        <div class="acc-text">
+          <b>99 of 100</b>
+          <p>words typed in the wrong layout get fixed.</p>
+        </div>
+        <div class="dots dots-catch" role="img" aria-label="100 dots, 99 filled: 99 of 100 wrong-layout words fixed"><i></i></div>
+      </div>
+      <div class="acc">
+        <div class="acc-text">
+          <b>9,999 of 10,000</b>
+          <p>words you typed right are left alone.</p>
+        </div>
+        <div class="dots dots-calm" role="img" aria-label="10,000 grey dots with one highlighted: fewer than 1 in 10,000 correct words touched"><i></i></div>
+      </div>
+      <p class="acc-note">Measured on news text the language models never saw: more than 99% of wrong-layout words fixed, fewer than 1 in 10,000 correct words touched.</p>
     </div>
 
     <div class="grid">
