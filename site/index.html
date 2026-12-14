@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>typo — fixes words typed in the wrong keyboard layout on macOS</title>
+  <meta name="description" content="Type ghbdtn, press Space, get привет. typo is a free, open-source macOS menu-bar app that fixes words typed in the wrong keyboard layout, offline and private.">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="alternate" hreflang="ru" href="ru/">
+  <meta property="og:title" content="typo — the right layout, every word">
+  <meta property="og:description" content="Type ghbdtn, press Space, get привет. Free, open source, offline, native macOS.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="glass.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/icon.svg" alt="">typo</a>
+    <nav>
+      <a class="hide-sm" href="#features">Features</a>
+      <a class="hide-sm" href="#why-now">Why now</a>
+      <a class="hide-sm" href="#privacy">Privacy</a>
+      <a class="hide-sm" href="#faq">FAQ</a>
+      <a href="https://github.com/mchepurnoy/typo">GitHub</a>
+      <a class="lang" href="ru/" hreflang="ru" lang="ru">RU</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <img class="icon" src="assets/icon.svg" alt="typo app icon">
+    <a class="pill" href="https://github.com/mchepurnoy/typo/blob/main/CHANGELOG.md"><b>New</b> Check Words, French, accents without a layout <span aria-hidden="true">→</span></a>
+    <h1>Wrong layout? <span class="hl">The right word anyway.</span></h1>
+    <p class="lead">typo fixes words typed in the wrong keyboard layout on macOS. Type <code>ghbdtn</code>, press Space, get <code>привет</code>. Free, open source, offline.</p>
+    <div class="cta">
+      <a class="btn btn-primary" data-download href="https://github.com/mchepurnoy/typo/releases/latest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>
+        Download for macOS
+      </a>
+      <a class="btn btn-ghost" href="https://github.com/mchepurnoy/typo">View source on GitHub</a>
+    </div>
+    <p class="meta"><span data-version-wrap hidden>Version <span data-version></span> · </span>Free · macOS 14+ · Apple silicon and Intel · signed and notarized by Apple</p>
+
+    <div class="demo" aria-label="Animated example of typo fixing words">
+      <div class="demo-bar"><i></i><i></i><i></i><span>any app</span></div>
+      <div class="demo-body">
+        <div class="demo-line" aria-hidden="true"></div>
+        <div class="demo-note" aria-live="polite"></div>
+      </div>
+    </div>
+    <script type="application/json" id="demo-data">
+      [
+        { "words": [["ghbdtn", "привет"], ["rfr", "как"], ["ltkf", "дела"]], "note": "Typed on the wrong layout, fixed on Space. After two such words typo switches the layout for you." },
+        { "words": [["нужно", null], ["gthtpfgecnb", "перезапусти"], ["тпштч", "nginx"]], "note": "Tech words come back in Latin without flipping your layout." },
+        { "words": [["teh", "the"], ["quick", null], ["fox", null]], "note": "Typos in the right layout get fixed too." },
+        { "words": [["wir", null], ["konnen", "können"], ["еще", "ещё"]], "note": "A certain umlaut, accent or ё is restored." }
+      ]
+    </script>
+  </div>
+</section>
+
+<section id="how" class="soft">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2>Every word, read in both layouts.</h2>
+    <p class="sub">typo keeps the keys you pressed, not the letters, so it can read the same word as if it had been typed on your other layout.</p>
+    <div class="flow">
+      <div class="flow-step">
+        <span class="flow-label">1 · You type</span>
+        <div class="flow-box"><span class="flow-word from">ghbdtn</span><span class="flow-keys"><kbd>G</kbd><kbd>H</kbd><kbd>B</kbd><kbd>D</kbd><kbd>T</kbd><kbd>N</kbd></span></div>
+        <p>Six keys on the U.S. layout.</p>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">»</div>
+      <div class="flow-step">
+        <span class="flow-label">2 · typo reads it both ways</span>
+        <div class="flow-box">
+          <div class="score"><code>ghbdtn</code><span class="meter"><i style="--v: 6%"></i></span><em>not English</em></div>
+          <div class="score"><code>привет</code><span class="meter"><i style="--v: 94%"></i></span><em>Russian word</em></div>
+        </div>
+        <p>A language model per language judges how plausible each reading is.</p>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">»</div>
+      <div class="flow-step">
+        <span class="flow-label">3 · You press Space</span>
+        <div class="flow-box"><span class="flow-word to">привет</span><span class="flow-meta">&lt;1 ms · on your Mac</span></div>
+        <p>The word is retyped in the right layout. Backspace takes it back.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <p class="eyebrow">Features</p>
+    <h2>Just type. typo checks every word on Space.</h2>
+    <p class="sub">If a word only makes sense in your other layout, typo retypes it there. It decides in under a millisecond, on your Mac, and stays out of the way the rest of the time.</p>
+
+    <div class="accuracy">
+      <div class="acc">
+        <div class="acc-text">
+          <b>99 of 100</b>
+          <p>words typed in the wrong layout get fixed.</p>
+        </div>
+        <div class="dots dots-catch" role="img" aria-label="100 dots, 99 filled: 99 of 100 wrong-layout words fixed"><i></i></div>
+      </div>
+      <div class="acc">
+        <div class="acc-text">
+          <b>9,999 of 10,000</b>
+          <p>words you typed right are left alone.</p>
+        </div>
+        <div class="dots dots-calm" role="img" aria-label="10,000 grey dots with one highlighted: fewer than 1 in 10,000 correct words touched"><i></i></div>
+      </div>
+      <p class="acc-note">Measured on news text the language models never saw: more than 99% of wrong-layout words fixed, fewer than 1 in 10,000 correct words touched.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Wrong layout, fixed</h3>
+        <p>Russian, English, German, Spanish and French. Any layout of these you enable in macOS takes part.</p>
+        <p class="ex"><span class="from">ghbdtn</span> → <span class="to">привет</span> · <span class="from">руддщ</span> → <span class="to">hello</span></p>
+      </div>
+      <div class="card">
+        <h3>Leaves tech words alone</h3>
+        <p>Links, paths, commands, <code>camelCase</code> and words with digits are never changed. A tech word inside Russian text comes back in Latin.</p>
+        <p class="ex"><span class="from">тпштч</span> → <span class="to">nginx</span> · <span class="from">згырув</span> → <span class="to">pushed</span></p>
+      </div>
+      <div class="card">
+        <h3>Typos and accents too</h3>
+        <p>Fixes typos in the right layout and restores a certain ё, umlaut or accent, even without a German or Spanish layout.</p>
+        <p class="ex"><span class="from">превет</span> → <span class="to">привет</span> · <span class="from">ninos</span> → <span class="to">niños</span></p>
+      </div>
+      <div class="card">
+        <h3>Learns from you</h3>
+        <p>Undo a fix with Backspace and typo won't fix that word again. Double-tap Shift to convert a word it missed, and it learns that one.</p>
+      </div>
+      <div class="card">
+        <h3>Switches the layout for you</h3>
+        <p>After two wrong-layout words in a row, typo switches the input source, so the rest of the sentence comes out right.</p>
+      </div>
+      <div class="card">
+        <h3>Native and light</h3>
+        <p>A small Swift menu-bar app. No account, no Electron, no subscription. Updates itself from GitHub Releases if you allow it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="time" class="soft">
+  <div class="wrap">
+    <p class="eyebrow">Time saved</p>
+    <h2>1,509 words in a month. <span class="hl">None of them retyped.</span></h2>
+    <p class="sub">Real numbers from the developer’s own Mac, as typo’s Settings → Statistics showed them on 14 December 2026. typo counts its fixes, never the words.</p>
+
+    <div class="time-grid">
+      <figure class="statbox" aria-label="Statistics">
+        <div class="demo-bar"><i></i><i></i><i></i><span>Statistics</span></div>
+        <table>
+          <thead><tr><th></th><th>Today</th><th>7 days</th><th>30 days</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Words fixed</th><td><b data-count="173">173</b></td><td><b data-count="345">345</b></td><td><b data-count="1509">1,509</b></td></tr>
+            <tr><th scope="row">Time saved</th><td><b data-minutes="10">≈ 10 min</b></td><td><b data-minutes="20">≈ 20 min</b></td><td><b data-minutes="83">≈ 1 h 23 min</b></td></tr>
+          </tbody>
+        </table>
+      </figure>
+
+      <div class="year">
+        <b data-hours="17">≈ 17 h</b>
+        <span>a year, at this pace</span>
+        <small>1 h 23 min in 30 days, carried over 12 months. Your numbers are in Settings → Statistics.</small>
+      </div>
+    </div>
+
+    <div class="cost">
+      <h3>What one fix saves</h3>
+      <div class="cost-bar" role="img" aria-label="Fixing ghbdtn by hand: noticing 1.5 s, erasing 0.6 s, switching the layout 0.4 s, retyping 1.5 s: about 4 seconds">
+        <span style="--s: 1.5">Notice<b>1.5 s</b></span>
+        <span style="--s: 0.6">Erase<b>0.6 s</b></span>
+        <span style="--s: 0.4">Switch layout<b>0.4 s</b></span>
+        <span style="--s: 1.5">Retype 6 letters<b>1.5 s</b></span>
+      </div>
+      <p>Fixing <code>ghbdtn</code> by hand takes about 4 seconds, by typo’s own estimate, at an average 240 characters a minute. A fix you take back with Backspace counts 2 seconds against it.</p>
+    </div>
+  </div>
+</section>
+
+<section id="why-now">
+  <div class="wrap">
+    <p class="eyebrow">Why now</p>
+    <h2>You type to AI all day. Typos cost you there.</h2>
+    <p class="sub">Prompts to ChatGPT, Claude or Copilot are billed and limited in tokens. Gibberish from the wrong layout and misspelled words split into more tokens than the words you meant, and they are harder for a model to understand.</p>
+    <div class="stats">
+      <div class="stat"><b>≈2×</b><span>tokens for Russian typed in the wrong layout</span><small>GPT-4o-class tokenizer, 3,000 words of news: 5,157 → 10,746 <sup>1</sup></small></div>
+      <div class="stat"><b>+15%</b><span>tokens when about one word in nine is misspelled</span><small>English news, both current OpenAI tokenizers <sup>1, 4</sup></small></div>
+      <div class="stat"><b>82% → 75%</b><span>GPT-4o mini on a standard knowledge test, with typos in 5% of words</span><small>MMLU, Suresh et al. 2026 <sup>2, 3</sup></small></div>
+    </div>
+    <div class="tokens">
+      <div class="card">
+        <h3>One word</h3>
+        <div class="tok-row"><span class="to">the</span><em>1 token</em></div>
+        <div class="tok-row"><span class="from">teh</span><em>2 tokens</em></div>
+        <div class="tok-row"><span class="to">authentication</span><em>1 token</em></div>
+        <div class="tok-row"><span class="from">authetnication</span><em>4 tokens</em></div>
+      </div>
+      <div class="card">
+        <h3>One prompt</h3>
+        <div class="tok-row"><span class="to">привет, как дела? надо перезапустить сервер</span><em>11 tokens</em></div>
+        <div class="tok-row"><span class="from">ghbdtn, rfr ltkf? yflj gthtpfgecnbnm cthdth</span><em>25 tokens</em></div>
+      </div>
+    </div>
+    <p class="tip">A few extra input tokens cost little on their own. What costs more is the model working out what you meant, a worse answer, and the retry. typo fixes the word as you type, in any app: the chat window, the IDE, the terminal running your coding agent.</p>
+    <div class="sources">Sources and method:
+      <ol>
+        <li>Our measurement with OpenAI's <code>tiktoken</code> (<code>o200k_base</code>, <code>cl100k_base</code>): <a href="https://github.com/mchepurnoy/typo/blob/main/docs/research/0004-typos-and-llm-tokens.md">method and full tables</a>.</li>
+        <li>Suresh et al., <a href="https://arxiv.org/abs/2606.26396">At the Edge of Understanding</a>, arXiv 2606.26396 (2026), §4.2.</li>
+        <li>MulTypo, <a href="https://arxiv.org/abs/2510.09536">arXiv 2510.09536</a> (ACL 2026): a 10% typo rate costs 18 open models 4–10% of their accuracy, in 12 languages including Russian.</li>
+        <li><a href="https://github.com/autumninthecloud/mis-token">mis-token</a>: 15% of words misspelled → 14–15% more tokens.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap">
+    <p class="eyebrow">See it</p>
+    <h2>In a terminal, mid-sentence.</h2>
+    <p class="sub">The layout is Russian the whole time. typo fixes what was meant for the other layout and keeps <code>nginx</code> in Latin.</p>
+    <figure class="shot"><img src="assets/demo.gif" width="760" height="264" loading="lazy" alt="typo in a terminal: ghbdtn becomes привет; in a Russian sentence, gthtpfgecnb becomes перезапусти and тпштч becomes nginx; згырув becomes pushed"></figure>
+  </div>
+</section>
+
+<section id="use">
+  <div class="wrap">
+    <p class="eyebrow">Use</p>
+    <h2>Four things to know.</h2>
+    <p class="sub">A word is fixed when you press Space, Return or Tab. Everything else is optional.</p>
+    <table>
+      <thead><tr><th>To</th><th>Do</th></tr></thead>
+      <tbody>
+        <tr><td>Undo a fix</td><td>Press <kbd>⌫</kbd> right after it. The word comes back and, once you type on, typo never fixes it again.</td></tr>
+        <tr><td>Convert a word typo missed</td><td>Double-tap <kbd>⇧</kbd>. The last word switches layout, and typo learns it.</td></tr>
+        <tr><td>Pause typo</td><td>Press and release <kbd>⌃</kbd><kbd>⌘</kbd> together. Again to resume.</td></tr>
+        <tr><td>Never touch some app</td><td>Settings → Excluded Apps.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="privacy" class="soft">
+  <div class="wrap">
+    <p class="eyebrow">Privacy</p>
+    <h2>It sees every key. It keeps one word.</h2>
+    <p class="sub">A keyboard tool has to be trustworthy, so typo is open source and keeps as little as it can.</p>
+    <div class="grid grid-4">
+      <div class="card"><h3>What you type</h3><p>Only the current word, in memory. Never on disk, in logs or on the network.</p></div>
+      <div class="card"><h3>On disk</h3><p>Your settings, exceptions, learned words, and per-day counts of fixes for 8 weeks, without the words.</p></div>
+      <div class="card"><h3>Network</h3><p>Only checking GitHub for updates, if you allow it. Nothing about you is sent.</p></div>
+      <div class="card"><h3>Passwords</h3><p>Password fields are skipped entirely: no fixes, no learning, nothing remembered.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <p class="eyebrow">Install</p>
+    <h2>Two minutes, two permissions.</h2>
+    <div class="steps">
+      <div class="card step"><h3>Download</h3><p>Get the zip from the <a data-download href="https://github.com/mchepurnoy/typo/releases/latest">latest release</a>, unzip it and drag Typo.app to Applications.</p></div>
+      <div class="card step"><h3>Allow</h3><p>The Set Up window opens the right System Settings pages: Input Monitoring to see what you type, Accessibility to replace the word.</p></div>
+      <div class="card step"><h3>Type</h3><p>Enable both layouts in System Settings → Keyboard → Input Sources, e.g. ABC and Russian – PC. That's it.</p></div>
+    </div>
+    <p class="tip">Tip: in the same Input Sources settings, turn off <b>Automatically switch to a document's input source</b>. Otherwise macOS undoes the layout switches typo makes.</p>
+  </div>
+</section>
+
+<section id="limits" class="soft">
+  <div class="wrap">
+    <p class="eyebrow">Honestly</p>
+    <h2>What typo can't do yet.</h2>
+    <div class="grid">
+      <div class="card"><h3>French accents on a Russian layout</h3><p>On French AZERTY, é, è, ç and à are digit keys on the Russian layout, so French words with them typed in Russian are left alone.</p></div>
+      <div class="card"><h3>Password prompts in terminals</h3><p><code>sudo</code> and <code>ssh</code> prompts look like plain text to macOS. Turn on Secure Keyboard Entry in your terminal, or exclude it.</p></div>
+      <div class="card"><h3>Other systems and languages</h3><p>macOS 14 or later only, and five languages: Russian, English, German, Spanish, French. Words are only ever switched between Latin and Cyrillic.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <p class="eyebrow">FAQ</p>
+    <h2>Questions</h2>
+    <details><summary>Is it really free?</summary><p>Yes. typo is open source under GPLv3: no account, no subscription, no ads, no paid tier.</p></details>
+    <details><summary>Does it send what I type anywhere?</summary><p>No. Every decision is made on your Mac by small language models that ship with the app. The only network access is the optional update check against GitHub Releases. You can read every line of the code.</p></details>
+    <details><summary>Is it AI?</summary><p>Not the cloud kind. Each language has a compact statistical model of how plausible a word is. It runs locally in under a millisecond and never needs the internet.</p></details>
+    <details><summary>Which languages and layouts?</summary><p>Russian, English, German, Spanish and French, on any layout of those languages you have enabled in macOS. German, Spanish and French accents can be restored on the U.S. layout too.</p></details>
+    <details><summary>Will it mess up my code or commands?</summary><p>Links, paths, commands, <code>camelCase</code> and words with digits are never changed, and you can exclude any app. If it ever gets a word wrong, Backspace takes the fix back and typo remembers.</p></details>
+    <details><summary>How is it different from Punto Switcher?</summary><p>Same idea: type, and the layout takes care of itself. typo is open source, works fully offline, is a native Apple silicon and Intel app, and is careful with tech words that appear mid-sentence.</p></details>
+    <details><summary>Why does it need Input Monitoring and Accessibility?</summary><p>Input Monitoring lets it see the keys of the current word; Accessibility lets it replace the word. Without both it can't work, and it starts as soon as both are granted.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Stop retyping. Start typing.</h2>
+    <p class="sub">macOS 14 or later, Apple silicon and Intel.</p>
+    <div class="cta">
+      <a class="btn btn-primary" data-download href="https://github.com/mchepurnoy/typo/releases/latest">Download for macOS</a>
+      <a class="btn btn-ghost" href="https://github.com/mchepurnoy/typo/blob/main/CHANGELOG.md">What's new</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>typo · free software under <a href="https://github.com/mchepurnoy/typo/blob/main/LICENSE">GPLv3</a></span>
+    <span><a href="https://github.com/mchepurnoy/typo">GitHub</a> · <a href="https://github.com/mchepurnoy/typo/issues">Report a problem</a> · <a href="https://github.com/mchepurnoy/typo/releases">Releases</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
