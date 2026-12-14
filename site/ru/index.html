@@ -12,6 +12,7 @@
   <meta property="og:description" content="Набрали ghbdtn, нажали пробел, получили привет. Бесплатно, открытый код, без интернета, нативно для macOS.">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="../style.css">
+  <script src="../themes/preview.js"></script>
   <script src="../app.js" defer></script>
 </head>
 <body>
@@ -35,7 +36,8 @@
 <section class="hero">
   <div class="wrap">
     <img class="icon" src="../assets/icon.svg" alt="Иконка typo">
-    <h1>Не та раскладка? Слово всё равно правильное.</h1>
+    <a class="pill" href="https://github.com/mchepurnoy/typo/blob/main/CHANGELOG.md"><b>Новое</b> проверка слов, французский, акценты без раскладки <span aria-hidden="true">→</span></a>
+    <h1>Не та раскладка? <span class="hl">Слово всё равно правильное.</span></h1>
     <p class="lead">typo исправляет слова, набранные не в той раскладке, на macOS. Набрали <code>ghbdtn</code>, нажали пробел — получили <code>привет</code>. Бесплатно, с открытым кодом, без интернета.</p>
     <div class="cta">
       <a class="btn btn-primary" data-download href="https://github.com/mchepurnoy/typo/releases/latest">
@@ -64,7 +66,37 @@
   </div>
 </section>
 
-<section id="features" class="soft">
+<section id="how" class="soft">
+  <div class="wrap">
+    <p class="eyebrow">Как это работает</p>
+    <h2>Каждое слово — в обеих раскладках.</h2>
+    <p class="sub">typo запоминает нажатые клавиши, а не буквы, поэтому может прочитать то же слово так, будто оно набрано в другой раскладке.</p>
+    <div class="flow">
+      <div class="flow-step">
+        <span class="flow-label">1 · Вы печатаете</span>
+        <div class="flow-box"><span class="flow-word from">ghbdtn</span><span class="flow-keys"><kbd>G</kbd><kbd>H</kbd><kbd>B</kbd><kbd>D</kbd><kbd>T</kbd><kbd>N</kbd></span></div>
+        <p>Шесть клавиш в английской раскладке.</p>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">»</div>
+      <div class="flow-step">
+        <span class="flow-label">2 · typo читает слово двумя способами</span>
+        <div class="flow-box">
+          <div class="score"><code>ghbdtn</code><span class="meter"><i style="--v: 6%"></i></span><em>не английское</em></div>
+          <div class="score"><code>привет</code><span class="meter"><i style="--v: 94%"></i></span><em>русское слово</em></div>
+        </div>
+        <p>Языковая модель для каждого языка оценивает, насколько правдоподобен каждый вариант.</p>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">»</div>
+      <div class="flow-step">
+        <span class="flow-label">3 · Вы нажимаете пробел</span>
+        <div class="flow-box"><span class="flow-word to">привет</span><span class="flow-meta">&lt;1 мс · на вашем Mac</span></div>
+        <p>Слово перепечатывается в нужной раскладке. Backspace вернёт как было.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
   <div class="wrap">
     <p class="eyebrow">Возможности</p>
     <h2>Просто печатайте. typo проверяет каждое слово по пробелу.</h2>
@@ -108,7 +140,7 @@
   </div>
 </section>
 
-<section id="why-now">
+<section id="why-now" class="soft">
   <div class="wrap">
     <p class="eyebrow">Зачем сейчас</p>
     <h2>Вы весь день пишете нейросетям. Там опечатки обходятся дороже.</h2>
@@ -144,7 +176,7 @@
   </div>
 </section>
 
-<section class="soft">
+<section>
   <div class="wrap">
     <p class="eyebrow">Как это выглядит</p>
     <h2>В терминале, посреди фразы.</h2>
@@ -153,7 +185,7 @@
   </div>
 </section>
 
-<section id="use">
+<section id="use" class="soft">
   <div class="wrap">
     <p class="eyebrow">Как пользоваться</p>
     <h2>Четыре вещи, которые стоит знать.</h2>
@@ -170,7 +202,7 @@
   </div>
 </section>
 
-<section id="privacy" class="soft">
+<section id="privacy">
   <div class="wrap">
     <p class="eyebrow">Приватность</p>
     <h2>Видит каждую клавишу. Хранит одно слово.</h2>
@@ -184,7 +216,7 @@
   </div>
 </section>
 
-<section id="install">
+<section id="install" class="soft">
   <div class="wrap">
     <p class="eyebrow">Установка</p>
     <h2>Две минуты, два разрешения.</h2>

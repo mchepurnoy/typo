@@ -12,6 +12,7 @@
   <meta property="og:description" content="Type ghbdtn, press Space, get привет. Free, open source, offline, native macOS.">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="style.css">
+  <script src="themes/preview.js"></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -35,7 +36,8 @@
 <section class="hero">
   <div class="wrap">
     <img class="icon" src="assets/icon.svg" alt="typo app icon">
-    <h1>Wrong layout? The right word anyway.</h1>
+    <a class="pill" href="https://github.com/mchepurnoy/typo/blob/main/CHANGELOG.md"><b>New</b> Check Words, French, accents without a layout <span aria-hidden="true">→</span></a>
+    <h1>Wrong layout? <span class="hl">The right word anyway.</span></h1>
     <p class="lead">typo fixes words typed in the wrong keyboard layout on macOS. Type <code>ghbdtn</code>, press Space, get <code>привет</code>. Free, open source, offline.</p>
     <div class="cta">
       <a class="btn btn-primary" data-download href="https://github.com/mchepurnoy/typo/releases/latest">
@@ -64,7 +66,37 @@
   </div>
 </section>
 
-<section id="features" class="soft">
+<section id="how" class="soft">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2>Every word, read in both layouts.</h2>
+    <p class="sub">typo keeps the keys you pressed, not the letters, so it can read the same word as if it had been typed on your other layout.</p>
+    <div class="flow">
+      <div class="flow-step">
+        <span class="flow-label">1 · You type</span>
+        <div class="flow-box"><span class="flow-word from">ghbdtn</span><span class="flow-keys"><kbd>G</kbd><kbd>H</kbd><kbd>B</kbd><kbd>D</kbd><kbd>T</kbd><kbd>N</kbd></span></div>
+        <p>Six keys on the U.S. layout.</p>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">»</div>
+      <div class="flow-step">
+        <span class="flow-label">2 · typo reads it both ways</span>
+        <div class="flow-box">
+          <div class="score"><code>ghbdtn</code><span class="meter"><i style="--v: 6%"></i></span><em>not English</em></div>
+          <div class="score"><code>привет</code><span class="meter"><i style="--v: 94%"></i></span><em>Russian word</em></div>
+        </div>
+        <p>A language model per language judges how plausible each reading is.</p>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">»</div>
+      <div class="flow-step">
+        <span class="flow-label">3 · You press Space</span>
+        <div class="flow-box"><span class="flow-word to">привет</span><span class="flow-meta">&lt;1 ms · on your Mac</span></div>
+        <p>The word is retyped in the right layout. Backspace takes it back.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
   <div class="wrap">
     <p class="eyebrow">Features</p>
     <h2>Just type. typo checks every word on Space.</h2>
@@ -108,7 +140,7 @@
   </div>
 </section>
 
-<section id="why-now">
+<section id="why-now" class="soft">
   <div class="wrap">
     <p class="eyebrow">Why now</p>
     <h2>You type to AI all day. Typos cost you there.</h2>
@@ -144,7 +176,7 @@
   </div>
 </section>
 
-<section class="soft">
+<section>
   <div class="wrap">
     <p class="eyebrow">See it</p>
     <h2>In a terminal, mid-sentence.</h2>
@@ -153,7 +185,7 @@
   </div>
 </section>
 
-<section id="use">
+<section id="use" class="soft">
   <div class="wrap">
     <p class="eyebrow">Use</p>
     <h2>Four things to know.</h2>
@@ -170,7 +202,7 @@
   </div>
 </section>
 
-<section id="privacy" class="soft">
+<section id="privacy">
   <div class="wrap">
     <p class="eyebrow">Privacy</p>
     <h2>It sees every key. It keeps one word.</h2>
@@ -184,7 +216,7 @@
   </div>
 </section>
 
-<section id="install">
+<section id="install" class="soft">
   <div class="wrap">
     <p class="eyebrow">Install</p>
     <h2>Two minutes, two permissions.</h2>

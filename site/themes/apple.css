@@ -1,0 +1,154 @@
+/* Theme: Apple glass. Big SF type, lots of air, translucent "liquid glass" panels over soft colour fields. */
+
+:root {
+  --bg: #f5f5f7;
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --line: rgb(0 0 0 / 8%);
+  --accent: #0071e3;
+  --accent-ink: #fff;
+  --good: #1f9d55;
+  --bad: #e5484d;
+  --radius: 28px;
+  --glass: rgb(255 255 255 / 52%);
+  --glass-strong: rgb(255 255 255 / 72%);
+  --glass-edge: rgb(255 255 255 / 85%);
+  --glass-shadow: 0 1px 1px rgb(0 0 0 / 4%), 0 12px 40px rgb(40 40 90 / 10%);
+  --blob-a: rgb(110 125 255 / 55%);
+  --blob-b: rgb(255 120 190 / 40%);
+  --blob-c: rgb(80 215 230 / 40%);
+  --blob-d: rgb(255 190 110 / 35%);
+  --hl: linear-gradient(95deg, #2f6bff 0%, #8b5cf6 45%, #ff3d77 100%);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000;
+    --text: #f5f5f7;
+    --muted: #a1a1a6;
+    --line: rgb(255 255 255 / 10%);
+    --accent: #2997ff;
+    --accent-ink: #000;
+    --good: #30d158;
+    --bad: #ff6961;
+    --glass: rgb(255 255 255 / 6%);
+    --glass-strong: rgb(30 30 34 / 70%);
+    --glass-edge: rgb(255 255 255 / 18%);
+    --glass-shadow: 0 12px 40px rgb(0 0 0 / 50%);
+    --blob-a: rgb(70 80 255 / 45%);
+    --blob-b: rgb(220 60 160 / 30%);
+    --blob-c: rgb(20 170 200 / 30%);
+    --blob-d: rgb(255 150 60 / 18%);
+    --hl: linear-gradient(95deg, #5e9bff 0%, #b18cff 45%, #ff6b9a 100%);
+  }
+}
+
+body {
+  background: var(--bg);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Inter, sans-serif;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+body::before {
+  content: ""; position: fixed; inset: -10vmax; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(38vmax 38vmax at 12% 8%, var(--blob-a), transparent 62%),
+    radial-gradient(34vmax 34vmax at 88% 18%, var(--blob-b), transparent 62%),
+    radial-gradient(42vmax 42vmax at 75% 88%, var(--blob-c), transparent 62%),
+    radial-gradient(30vmax 30vmax at 8% 78%, var(--blob-d), transparent 62%);
+  filter: blur(30px);
+}
+
+/* Glass surfaces */
+.top, .card, .stat, .flow-box, .demo, table, details, .tip, .pill, .btn-ghost, .shot {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 55%), var(--glass-shadow);
+}
+@media (prefers-color-scheme: dark) {
+  .top, .card, .stat, .flow-box, .demo, table, details, .tip, .pill, .btn-ghost, .shot {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%), var(--glass-shadow);
+  }
+}
+.card, .stat, .flow-box { position: relative; }
+/* specular rim: brighter on the top-left edge, like light catching glass */
+.card::after, .stat::after, .flow-box::after, .demo::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(140deg, rgb(255 255 255 / 90%), rgb(255 255 255 / 0%) 35%, rgb(255 255 255 / 0%) 70%, rgb(255 255 255 / 45%));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0.7;
+}
+.demo { position: relative; }
+
+/* Floating capsule navigation */
+.top {
+  top: 12px; margin: 12px auto 0; width: min(980px, 100% - 24px);
+  border-radius: 999px;
+}
+.top .wrap { width: auto; height: 52px; padding: 0 8px 0 18px; }
+.top nav a { color: var(--text); opacity: 0.75; font-size: 14px; }
+.top nav a:hover { opacity: 1; }
+.lang { border-radius: 999px; border-color: var(--line); }
+
+/* Type */
+.hero { padding: 96px 0 72px; }
+.hero h1 {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+  font-size: clamp(44px, 8vw, 92px); line-height: 1.02; letter-spacing: -0.04em; font-weight: 700;
+  max-width: 11em;
+}
+.hl { background: var(--hl); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero .lead { font-size: clamp(19px, 2.3vw, 24px); color: var(--muted); letter-spacing: -0.015em; }
+.hero .icon { width: 112px; height: 112px; filter: drop-shadow(0 18px 40px rgb(60 50 200 / 35%)); }
+h2 {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+  font-size: clamp(32px, 5vw, 56px); letter-spacing: -0.035em; line-height: 1.05; font-weight: 700;
+}
+.eyebrow {
+  text-transform: none; letter-spacing: -0.01em; font-size: 19px; font-weight: 600;
+  background: var(--hl); -webkit-background-clip: text; background-clip: text; color: transparent;
+  width: fit-content;
+}
+section > .wrap > .eyebrow, section > .wrap > h2, section > .wrap > .sub { text-align: center; margin-inline: auto; }
+.sub { font-size: 21px; letter-spacing: -0.015em; }
+
+/* Sections float on the background */
+section { padding: 110px 0; }
+section.soft { background: transparent; border: 0; }
+footer { border-top: 0; }
+
+/* Buttons */
+.btn { border-radius: 999px; padding: 13px 26px; font-size: 17px; font-weight: 500; }
+.btn-primary { background: var(--accent); box-shadow: 0 8px 24px rgb(0 113 227 / 30%); }
+.btn-primary:hover { background: #0077ed; }
+.btn-ghost { color: var(--accent); }
+
+/* Pieces */
+.pill { border-radius: 999px; }
+.pill b { background: var(--hl); color: #fff; }
+.demo { border-radius: 26px; }
+.demo-bar { background: transparent; border-bottom-color: var(--line); }
+.demo-body { font-size: 22px; }
+.demo-line .w-fixed { background: color-mix(in srgb, var(--good) 16%, transparent); border-radius: 6px; padding: 0 2px; }
+.stat { text-align: center; padding: 30px 22px; }
+.stat b { font-size: clamp(36px, 4.4vw, 52px); letter-spacing: -0.045em; white-space: nowrap; background: var(--hl); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.card { padding: 28px; }
+.card h3 { font-size: 21px; letter-spacing: -0.02em; }
+.flow-box { border-radius: 24px; }
+.meter { background: rgb(127 127 140 / 18%); }
+.meter i { background: var(--hl) !important; }
+.score:first-child .meter i { background: rgb(140 140 150 / 60%) !important; }
+.flow-arrow { color: var(--accent); }
+table { border-radius: 24px; border-collapse: separate; border-spacing: 0; }
+th { background: transparent; }
+details { border-radius: 20px; padding: 18px 24px; margin-bottom: 10px; border: 1px solid var(--glass-edge) !important; }
+summary::after { color: var(--accent); }
+.tip { border-left: 1px solid var(--glass-edge); border-radius: 20px; }
+.step::before { background: var(--hl); color: #fff; }
+.shot { border-radius: 28px; padding: 8px; }
+.shot img { border-radius: 20px; }
+kbd { border-radius: 8px; background: var(--glass-strong); }
+code { background: var(--glass-strong); border-color: var(--line); border-radius: 8px; }
