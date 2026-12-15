@@ -27,6 +27,8 @@
 	<string>14.0</string>
 	<key>LSUIElement</key>
 	<true/>
+	<key>MDItemKeywords</key>
+	<string>ензщ, typo, раскладка, layout, switcher</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>Licensed under GPL-3.0-only.</string>
 	<key>SUFeedURL</key>
