@@ -83,6 +83,8 @@ Run in each app: TextEdit, Safari (a text field), Chrome (a text field), Termina
 | ⌫ right after `teh␣` → `teh ` again, and `teh` is left alone from then on | | | | | |
 | A rare real word (`агентствах`, a name like `Кузьменков`) is left alone | | | | | |
 | Settings → General → "Fix typos" off: `teh␣` stays | | | | | |
+| On Russian: `пирогб␣` → `пирог, `, `почемуто␣` → `почему-то `, `кембы␣` → `кем бы ` | | | | | |
+| `HEllo␣` → `Hello `, `КОгда␣` → `Когда `; `ВКонтакте␣` and `IDs␣` stay | | | | | |
 
 ## ё, umlauts and accents
 
@@ -140,6 +142,10 @@ Type as fast as you can, without pausing at the spaces. Nothing may be lost, dup
 | After converting `b` by hand, typing `b␣` again later → `и ` | | | | | |
 | `сохранять␣` on Russian then double-tap Shift → `cj[hfyznm `, and `сохранять` is not in Learned words | | | | | |
 | Typing capitals (`Hello World`, Shift held while typing) never triggers a conversion | | | | | |
+| Select `Ghbdtn? vbh!` (mouse or ⇧←) then double-tap Shift → `Привет, мир!`, still selected, layout Russian; again → back to `Ghbdtn? vbh!` | | | | | |
+| Select several lines of wrong-layout text, double-tap Shift: every line converted, line breaks kept | | | | | |
+| Copy something, then convert a selection: ⌘V still pastes what was copied | | | | | |
+| A field that does not report its selection (try Telegram, VS Code, a web editor): double-tap Shift with a selection does nothing, or converts it; it never types the text twice | | | | | |
 
 | Learning by retyping: type a word typo misses on U.S. (e.g. `cutythbhetv␣`), erase it with ⌫ (word and space), switch with ⌃Space, type `сгенерируем␣` → Settings → Words shows `cutythbhetv → сгенерируем`, and the next `cutythbhetv␣` is converted | | | | | |
 

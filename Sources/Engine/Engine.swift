@@ -344,6 +344,17 @@ public struct Engine: Sendable {
         }
     }
 
+    /// Selected text the user asked to convert with the hotkey, re-read under the other script's
+    /// layout (see `SelectionConversion.make`). Not learned and never an exception: a selection is
+    /// many words, picked by hand. What was tracked before is forgotten, since the text changes.
+    /// `nil` while typo is inactive or when there is nothing to convert.
+    public mutating func convertSelection(_ text: String, layouts: ActiveLayouts) -> SelectionConversion? {
+        guard !isInactive, let conversion = SelectionConversion.make(text, layouts: layouts, recent: recentLayouts)
+        else { return nil }
+        forgetAll()
+        return conversion
+    }
+
     /// If the word just typed repeats, on a layout of another script, the keys of a word the user
     /// erased, learns the erased spelling: next time typo converts it by itself.
     private mutating func learnFromRetyping(_ erased: (keys: [Key], layout: any Layout)?, layouts: ActiveLayouts) -> [Action] {

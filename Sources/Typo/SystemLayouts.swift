@@ -98,16 +98,7 @@ final class SystemLayouts {
 
     /// The key typing each character `layout` types with one key press.
     nonisolated static func keyMap(of layout: any Layout) -> [String: Key] {
-        var keys: [String: Key] = [:]
-        for shift in [true, false] {
-            for code in KeyCode.wordKeyCodes {
-                let key = Key(code: code, shift: shift)
-                let typed = layout.character(for: key)
-                // Unshifted wins; dead keys (typing nothing) never match
-                if !typed.isEmpty { keys[typed] = key }
-            }
-        }
-        return keys
+        layout.keysByCharacter()
     }
 
     private static func read() -> (ActiveLayouts, [String: TISInputSource]) {

@@ -40,7 +40,7 @@ A word of at most two keys; corrected automatically only when the previous word 
 A word never considered for correction because it looks technical: contains a digit, `@`, `/`, `_`, mixes scripts, or is camelCase.
 
 **Manual conversion**:
-A correction the user forces with a hotkey on the last word, regardless of what detection decided.
+A correction the user forces with a hotkey on the last word, regardless of what detection decided. With text selected (and no word to convert), the hotkey converts the selection instead, through Accessibility, never the clipboard; that is not learned.
 _Avoid_: force switch
 
 **Revert**:

@@ -48,3 +48,19 @@ extension Language {
         self.init(rawValue: String(code))
     }
 }
+
+extension Layout {
+    /// The key typing each character this layout types with one key press. Unshifted wins; dead
+    /// keys (typing nothing) never match.
+    public func keysByCharacter() -> [String: Key] {
+        var keys: [String: Key] = [:]
+        for shift in [true, false] {
+            for code in KeyCode.wordKeyCodes {
+                let key = Key(code: code, shift: shift)
+                let typed = character(for: key)
+                if !typed.isEmpty { keys[typed] = key }
+            }
+        }
+        return keys
+    }
+}

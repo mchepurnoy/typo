@@ -6,12 +6,16 @@ Not learned and never an exception: a selection is many words, picked by hand. C
 
 **Blocked by:** None
 
-**Status:** needs-triage
+**Status:** ready-for-human
 
-- [ ] Engine: converting text (characters, not keys) to the other script, keeping case, punctuation of the source layout and anything it cannot type (`Ghbdtn, vbh!` → `Привет, мир!`, `привет 123` → `ghbdtn 123`)
-- [ ] App: the hotkey reads the selection of the focused element; with one, converts it and selects the result
-- [ ] No selection, or Accessibility says nothing: the hotkey converts the last word, as before
-- [ ] Nothing touches `NSPasteboard`
+- [x] Engine: converting text (characters, not keys) to the other script, keeping case, punctuation of the source layout and anything it cannot type (`Ghbdtn? vbh!` → `Привет, мир!`, `привет 123` → `ghbdtn 123`)
+- [x] App: the hotkey reads the selection of the focused element; with one, converts it and selects the result
+- [x] No selection, or Accessibility says nothing: the hotkey converts the last word, as before
+- [x] Nothing touches `NSPasteboard`
 - [ ] Manual: TextEdit, Notes, Safari text field, Mail; Telegram and VS Code as fields that may not answer
 
 Spec: `.scratch/small-fixes/spec.md`.
+
+## Comments
+
+2026-12-15 — Implemented. Engine: `Engine.convertSelection` and `SelectionConversion.make`, each character through the key that types it on the source layout (`Layout.keysByCharacter`, moved from the app). Key-faithful, as typing it again would be: `Ghbdtn, vbh!` gives `Приветб мир!`, since `,` is the `б` key; the ticket's example was wrong. App: the hotkey goes to the Engine first, as before; only when it has nothing to convert (a selection always resets the word) the selection is read, after the tap returns, with `FocusedSelection` (`kAXSelectedTextAttribute`, 0.25 s timeout, never in a password field). Written back through Accessibility and re-selected; when the field refuses, or still shows the old selection afterwards, the result is typed over the selection instead. No `NSPasteboard` anywhere in `Sources`. Status `ready-for-human`: the manual checks need a build with Accessibility granted (`docs/qa-checklist.md` → Manual conversion).

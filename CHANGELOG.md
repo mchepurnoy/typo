@@ -4,6 +4,7 @@ Each release's notes: `scripts/package-release.sh` publishes the section headed 
 
 ## Unreleased
 
+- **Convert a selection.** Select text typed in the wrong layout and double-tap Shift: `Ghbdtn? vbh!` becomes `Привет, мир!`, and the layout switches. Typo writes it straight into the field and never uses your clipboard. Some apps (many web and Electron editors) do not show Typo their selection; there nothing happens.
 - Punctuation typed out of U.S. habit on the Russian layout is fixed: `пирогб` → `пирог,`, `рубю` → `руб.`.
 - A missing hyphen or space before a particle is added: `почемуто` → `почему-то`, `коекак` → `кое-как`, `кембы` → `кем бы`.
 - Shift held a key too long: `HEllo` → `Hello`, `КОгда` → `Когда`, also in a word fixed from the wrong layout (`GHbdtn` → `Привет`).

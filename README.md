@@ -50,10 +50,11 @@ Just type. A word is fixed when you press Space, Return or Tab.
 | --- | --- |
 | Undo a fix | Press **Backspace** right after it. The word comes back and, once you type on, typo never fixes it again (keep erasing instead, and it will). |
 | Convert a word typo missed | **Double-tap Shift.** The last word switches layout, and typo learns it. |
+| Convert text already typed | Select it and **double-tap Shift.** Your clipboard stays untouched. |
 | Pause typo, e.g. for a password | Press and release **⌃⌘** together. Again to resume. |
 | Never touch some app | **Settings → Excluded Apps.** |
 
-typo also fixes typos in the right layout (`превет` → `привет`, `teh` → `the`) and restores a certain ё, umlaut or accent (`еще` → `ещё`, `konnen` → `können`). No Spanish or German layout is needed for that: tick the languages you type on U.S. in **Settings → Layouts → Languages without a layout**, and `ninos` becomes `niños`. **Settings → Statistics** shows how many words it fixed and roughly how much time that saved. Every one of these can be turned off in Settings.
+typo also fixes typos in the right layout (`превет` → `привет`, `teh` → `the`, `HEllo` → `Hello`, `почемуто` → `почему-то`, `пирогб` → `пирог,`) and restores a certain ё, umlaut or accent (`еще` → `ещё`, `konnen` → `können`). No Spanish or German layout is needed for that: tick the languages you type on U.S. in **Settings → Layouts → Languages without a layout**, and `ninos` becomes `niños`. **Settings → Statistics** shows how many words it fixed and roughly how much time that saved. Every one of these can be turned off in Settings.
 
 ## Privacy
 

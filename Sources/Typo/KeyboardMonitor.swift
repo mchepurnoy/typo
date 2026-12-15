@@ -309,7 +309,33 @@ final class KeyboardMonitor {
         }
         if doubleTap.modifier(isDown: event.flags.contains(mask), at: now) {
             layouts.syncCurrent()
-            send(.hotkey)
+            let response = engine.handle(.hotkey, layouts: layouts.active)
+            run(response, boundary: nil)
+            // No word to convert, as after selecting text: convert the selection, if there is one.
+            // Accessibility is IPC to the focused app, so it waits until the tap has returned
+            if response.actions.isEmpty {
+                DispatchQueue.main.async { [weak self] in self?.convertSelection() }
+            }
+        }
+    }
+
+    /// Converts the focused field's selected text to the other script's layout, through
+    /// Accessibility; where the field takes no text that way, types the result over the
+    /// selection. Never the clipboard.
+    private func convertSelection() {
+        // A fix in flight is typing into the field right now
+        guard awaitedFence == nil, deferred.isEmpty, !IsSecureEventInputEnabled(),
+              let selection = FocusedSelection.read(),
+              let conversion = engine.convertSelection(selection.text, layouts: layouts.active)
+        else { return }
+        if selection.replace(with: conversion.text) {
+            run(Response(disposition: .pass, actions: [.selectLayout(conversion.targetLayoutID)], rewrite: conversion.rewrite),
+                boundary: nil)
+            onRewrite?()
+        } else {
+            run(Response(
+                disposition: .pass, actions: [.type(conversion.text), .selectLayout(conversion.targetLayoutID)],
+                rewrite: conversion.rewrite), boundary: nil)
         }
     }
 
