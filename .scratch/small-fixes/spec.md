@@ -31,5 +31,6 @@ All independent. 03, 04 and 05 touch `Detector` and the boundary in `Engine`: on
 - `issues/03-punctuation-typed-as-letters.md`
 - `issues/04-hyphens-and-particles.md`
 - `issues/05-two-capitals.md`
+- `issues/06-holiday-icon.md`
 
 Glossary: `CONTEXT.md`. Decisions: `docs/adr/0003-never-store-typed-text.md`.

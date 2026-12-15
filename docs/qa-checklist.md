@@ -11,6 +11,7 @@ Setup: turn off System Settings → Keyboard → Input Sources → "Automaticall
 - [ ] The menu has **Pause Typo**, **Settings…** (⌘,), **About Typo**, **Check for Updates…** (disabled in Typo Dev) and **Quit Typo** (⌘Q); Quit quits the app
 - [ ] Console.app filtered on process `Typo` shows no "language model … not loaded" errors
 - [ ] With Typo in /Applications, Spotlight (⌘Space) finds it by `ензщ` and by `раскладка`
+- [ ] `defaults write app.typo.Typo.dev previewHoliday newYear`, then relaunch: the menu-bar icon wears a Santa hat on light and dark menu bars, also while flashing and paused; About Typo shows the app icon with a red hat. Settings → General → "Dress up the icon for holidays" off removes both at once. `defaults delete app.typo.Typo.dev previewHoliday` and relaunch: no hat (outside 20 December – 8 January)
 
 ## Permissions and onboarding
 

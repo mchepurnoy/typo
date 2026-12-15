@@ -16,6 +16,7 @@ final class SettingsStore {
         static let isPaused = "isPaused"
         static let excludedApps = "excludedApps"
         static let playsSound = "playsSound"
+        static let showsHolidays = "showsHolidays"
         static let fixesTypos = "fixesTypos"
         static let restoresAccents = "restoresAccents"
         static let extraLanguages = "extraLanguages"
@@ -132,6 +133,11 @@ final class SettingsStore {
         didSet { defaults.set(playsSound, forKey: Key.playsSound) }
     }
 
+    /// A Santa hat and the like on the icon around holidays; on by default.
+    var showsHolidays: Bool {
+        didSet { defaults.set(showsHolidays, forKey: Key.showsHolidays) }
+    }
+
     /// Whether the layout is switched after `switchAfter` corrections in a row.
     var switchesLayout: Bool {
         didSet {
@@ -177,6 +183,7 @@ final class SettingsStore {
         pauseShortcut = storedShortcut == nil ? .pause : Shortcut(propertyList: storedShortcut)
         excludedApps = Set(defaults.stringArray(forKey: Key.excludedApps) ?? [])
         playsSound = defaults.bool(forKey: Key.playsSound)
+        showsHolidays = defaults.object(forKey: Key.showsHolidays) as? Bool ?? true
         fixesTypos = defaults.object(forKey: Key.fixesTypos) as? Bool ?? true
         restoresAccents = defaults.object(forKey: Key.restoresAccents) as? Bool ?? true
         chosenExtraLanguages = defaults.stringArray(forKey: Key.extraLanguages).map { Set($0.compactMap(Language.init(rawValue:))) }

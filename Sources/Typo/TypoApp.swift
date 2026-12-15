@@ -26,12 +26,23 @@ private struct MenuBarIcon: View {
     let status: Status
     let settings: SettingsStore
 
-    private static let images = (
-        normal: MenuBarImage.make(.normal), flash: MenuBarImage.make(.flash), dimmed: MenuBarImage.make(.dimmed))
+    private struct Images {
+        let normal, flash, dimmed: NSImage
+
+        init(holiday: Holiday?) {
+            normal = MenuBarImage.make(.normal, holiday: holiday)
+            flash = MenuBarImage.make(.flash, holiday: holiday)
+            dimmed = MenuBarImage.make(.dimmed, holiday: holiday)
+        }
+    }
+
+    private static let plain = Images(holiday: nil)
+    private static let holidays = Dictionary(uniqueKeysWithValues: Holiday.allCases.map { ($0, Images(holiday: $0)) })
 
     var body: some View {
-        let image = settings.isPaused || !status.isRunning ? Self.images.dimmed
-            : status.isFlashing ? Self.images.flash : Self.images.normal
+        let images = settings.showsHolidays ? status.holiday.flatMap { Self.holidays[$0] } ?? Self.plain : Self.plain
+        let image = settings.isPaused || !status.isRunning ? images.dimmed
+            : status.isFlashing ? images.flash : images.normal
         Image(nsImage: image)
     }
 }
@@ -91,6 +102,13 @@ final class Status {
     var missingLanguages: [String] = []
     /// The language models once loaded, for checking words in the settings.
     var languageModels: [LanguageModel] = []
+    /// Today's holiday, if any; kept current from one day to the next.
+    var holiday = Status.today()
+
+    /// `defaults write <bundle ID> previewHoliday newYear` shows a holiday on any day, to check its drawing.
+    static func today() -> Holiday? {
+        UserDefaults.standard.string(forKey: "previewHoliday").flatMap(Holiday.init(rawValue:)) ?? Holiday.on(.now)
+    }
     /// The menu-bar icon is briefly filled after a correction.
     private(set) var isFlashing = false
     @ObservationIgnored private var flashEnd: Task<Void, Never>?
@@ -123,6 +141,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var monitor: KeyboardMonitor?
     /// Accessibility was granted while typo ran.
     private var wasTrusted = false
+    /// The app icon as Finder shows it; nil when run without a bundle (`swift run`).
+    private let appIcon = Bundle.main.image(forResource: "AppIcon")
 
     override init() {
         settings = SettingsStore()
@@ -135,6 +155,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // A dev build at login would run next to the installed Typo, and both would correct every word
         if !Bundle.main.isDevBuild { launchAtLogin.enableOnFirstLaunch() }
         pauseHotkey.start()
+        followHolidays()
         permissions.onTick = { [weak self] in
             self?.syncWithPermissions()
             self?.launchAtLogin.refresh()
@@ -190,11 +211,32 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         style.alignment = .center
         NSApp.activate()
         NSApp.orderFrontStandardAboutPanel(options: [
+            // Without it the panel takes the bundle's icon, not the one wearing today's holiday
+            .applicationIcon: NSApp.applicationIconImage as Any,
             .credits: NSAttributedString(string: credits, attributes: [
                 .font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize), .paragraphStyle: style,
                 .foregroundColor: NSColor.secondaryLabelColor,
             ]),
         ])
+    }
+
+    /// Keeps today's holiday current, and the icon in Typo's own windows (About, updates) wearing it.
+    private func followHolidays() {
+        // Posted at midnight, on waking on another day and on a time-zone change
+        NotificationCenter.default.addObserver(forName: .NSCalendarDayChanged, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.status.holiday = Status.today() }
+        }
+        dressAppIcon()
+    }
+
+    private func dressAppIcon() {
+        withObservationTracking {
+            let holiday = settings.showsHolidays ? status.holiday : nil
+            // nil brings back the icon from the bundle
+            NSApp.applicationIconImage = holiday.flatMap { holiday in appIcon.map { HolidayArt.appIcon($0, for: holiday) } }
+        } onChange: { [weak self] in
+            Task { @MainActor in self?.dressAppIcon() }
+        }
     }
 
     private func correctionFeedback() {
