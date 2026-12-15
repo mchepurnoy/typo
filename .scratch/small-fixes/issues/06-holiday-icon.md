@@ -4,13 +4,13 @@
 
 **Blocked by:** None
 
-**Status:** ready-for-human
+**Status:** done
 
 - [x] `Holiday` in Engine: the span of days, in the user's time zone, Gregorian whatever calendar the Mac uses; tests
 - [x] The hat on the menu-bar icon (normal, flash, dimmed) and on the app icon in About
 - [x] Follows the date while Typo runs (`NSCalendarDayChanged`) and the setting at once
 - [x] `defaults write app.typo.Typo.dev previewHoliday newYear` shows it on any day, for checking a drawing
-- [ ] Manual: the hat on light and dark menu bars, in About, and gone with the setting off
+- [x] Manual: the hat on light and dark menu bars, in About, and gone with the setting off
 
 Spec: `.scratch/small-fixes/spec.md`.
 
