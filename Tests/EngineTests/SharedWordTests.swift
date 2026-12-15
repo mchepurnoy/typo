@@ -116,7 +116,9 @@ struct SharedWordTests {
 
     @Test("Held-out English typed on U.S. with Spanish and German extra: no more changes than without the context")
     func heldOutEnglish() {
-        let result = typeRunningText(heldOut("en").map { ($0, $0) }, settings: .init(extraLanguages: [.spanish, .german]))
+        // Accents only: two capitals on held-out text are checked in their own suite
+        let result = typeRunningText(
+            heldOut("en").map { ($0, $0) }, settings: .init(fixesTypos: false, extraLanguages: [.spanish, .german]))
         print("held-out en on U.S. with es+de extra, context on: \(result.changes.count) changes \(result.changes.prefix(20))")
         #expect(result.changes.isEmpty, "\(result.changes)")
     }

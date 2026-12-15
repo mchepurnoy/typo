@@ -30,7 +30,7 @@ Automatic replacement of a just-finished word with the same keys re-read under a
 _Avoid_: fix, switch, conversion
 
 **Spelling fix**:
-Replacing a misspelled word with the intended word in the same layout (e.g. `teh` → `the`). A separate feature from correction, planned after the MVP; correction itself must still recognise wrong-layout words that also contain a typo.
+Replacing a misspelled word with the intended word in the same layout (e.g. `teh` → `the`). Also a word glued to what should stand apart (`пирогб` → `пирог,`, `почемуто` → `почему-то`, `кембы` → `кем бы`), and a second capital from Shift held too long (`HEllo` → `Hello`). A separate feature from correction; correction itself must still recognise wrong-layout words that also contain a typo.
 _Avoid_: typo correction, autocorrect
 
 **Short word**:

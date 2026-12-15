@@ -2,6 +2,14 @@
 
 Each release's notes: `scripts/package-release.sh` publishes the section headed with the version from `Support/Info.plist` on GitHub Releases and in the update window. Write them for people who use Typo.
 
+## Unreleased
+
+- Punctuation typed out of U.S. habit on the Russian layout is fixed: `пирогб` → `пирог,`, `рубю` → `руб.`.
+- A missing hyphen or space before a particle is added: `почемуто` → `почему-то`, `коекак` → `кое-как`, `кембы` → `кем бы`.
+- Shift held a key too long: `HEllo` → `Hello`, `КОгда` → `Когда`, also in a word fixed from the wrong layout (`GHbdtn` → `Привет`).
+- All three are part of "Fix typos in the right layout" in Settings → General, and Backspace right after takes them back.
+- Spotlight finds Typo even when you type its name on the Russian layout: `ензщ`.
+
 ## 0.5.1
 
 - **Check Words.** Settings → Words → **Check Words…** lists the exceptions and learned words that look wrong, with the reason for each: an exception that stops Typo from fixing a common word (`rfr` → `как`, `yt` → `не`), an exception that is just a typo (`сегодн`, `скоор`), a real word learned by mistake (`сохранять` → `cj[hfyznm`), or two words learned both ways. Untick what you want to keep and press Remove.

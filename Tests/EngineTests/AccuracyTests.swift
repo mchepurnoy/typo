@@ -68,9 +68,11 @@ private struct AcceptsOtherScript: SpellChecker {
 private let usesModel = ProcessInfo.processInfo.environment["TYPO_RULES_ONLY"] == nil
 
 private func run(_ scenario: Scenario, spellChecker: (any SpellChecker)? = nil) -> Tally {
+    // Layout detection only: the spelling fixes, which need no spell checker for two capitals, are
+    // measured on this text in their own suites
     var engine = Engine(
-        languageModels: BundledModels.all, spellChecker: spellChecker, settings: .init(extraLanguages: scenario.extra),
-        usesDetectorModel: usesModel)
+        languageModels: BundledModels.all, spellChecker: spellChecker,
+        settings: .init(fixesTypos: false, extraLanguages: scenario.extra), usesDetectorModel: usesModel)
     let layouts = ActiveLayouts(current: scenario.typedOn, enabled: scenario.enabled)
     var tally = Tally()
     for word in corpus(scenario.language) {

@@ -350,6 +350,11 @@ struct Detector {
     /// and every enabled language's spell checker calls misspelled: inflected forms missing from
     /// the lexicon are real words, other languages' words are not typos, and capitalised words are
     /// mostly names.
+    ///
+    /// A word glued to what should stand apart from it is fixed too, capitalised or not (see
+    /// `separations`): `пирогб` → `пирог,`, `почемуто` → `почему-то`, `кембы` → `кем бы`. When both
+    /// kinds have a fix, the separation wins unless the slip's word is clearly more frequent: it keeps
+    /// every letter typed (`рубю` is `руб.`, not `рублю`; `тыже` is `ты же`, not `тоже`).
     func spellingFix(for word: [Key], layouts: ActiveLayouts, exceptions: Set<String>) -> Correction? {
         guard let spellChecker,
               let readings = readings(of: word, layouts: layouts, recent: [:]),
@@ -357,7 +362,8 @@ struct Detector {
               !exceptions.contains(readings.typed.lowercased())
         else { return nil }
         let typed = readings.typed
-        guard typed.count >= 3, typed.allSatisfy({ $0.isLetter && $0.isLowercase }),
+        let lowercase = typed.allSatisfy(\.isLowercase)
+        guard typed.count >= 3, typed.allSatisfy(\.isLetter), lowercase || typed.dropFirst().allSatisfy(\.isLowercase),
               !models.values.contains(where: { $0.frequency(of: typed) != nil }),
               !readings.sourceModels.isEmpty,
               readings.sourceModels.allSatisfy({ spellChecker.isWord(typed, in: $0.language) == false })
@@ -368,21 +374,44 @@ struct Detector {
         let keys = Array(word[Self.coreRange(typedKeys)])
         guard keys.count == typed.count else { return nil }
 
+        var best = separations(of: typed, keys: keys, layout: layouts.current, models: readings.sourceModels)
+            .max { $0.frequency < $1.frequency }
+        // A separation keeps every letter typed: a slip must be clearly more frequent to beat it
+        if lowercase, let slip = slipFix(of: typed, keys: keys, layout: layouts.current, models: readings.sourceModels),
+           slip.frequency - (best?.frequency ?? -.infinity) >= Self.spellingFixLead {
+            best = slip
+        }
+        guard let best else { return nil }
+
+        // Keep the punctuation around the word: "teh," → "the,"
+        guard let range = readings.original.firstRange(of: typed) else { return nil }
+        var replacement = readings.original
+        replacement.replaceSubrange(range, with: best.word)
+        return Correction(
+            original: readings.original, replacement: replacement, targetLayoutID: layouts.current.id,
+            typedWord: typed.lowercased())
+    }
+
+    /// The most frequent lexicon word one plausible slip away from `typed`, if it is frequent
+    /// enough for the word's length and clearly ahead of the next one.
+    private func slipFix(
+        of typed: String, keys: [Key], layout: any Layout, models sourceModels: [LanguageModel]
+    ) -> (word: String, frequency: Double)? {
         // One pass over the slips with the letters of every source language, each looked up in all
         // of them: with extra languages, a pass per language took over 1 ms
         var alphabet: [Character] = []
         var vowels = Set<Character>()
-        for model in readings.sourceModels {
+        for model in sourceModels {
             alphabet += Self.alphabet(model.language).filter { !alphabet.contains($0) }
             vowels.formUnion(Self.vowels(model.language))
         }
         // The slips are lowercase letters: only Russian's ё needs folding before a lookup, and
         // folding every slip of a Latin word would cost more than all the lookups
-        let folds = layouts.current.language?.script == .cyrillic
+        let folds = layout.language?.script == .cyrillic
         var candidates: [String: Double] = [:]
-        Self.forEachSlip(of: typed, keys: keys, layout: layouts.current, alphabet: alphabet, vowels: vowels) { edit in
+        Self.forEachSlip(of: typed, keys: keys, layout: layout, alphabet: alphabet, vowels: vowels) { edit in
             let normalized = folds ? LanguageModel.normalize(edit) : edit
-            for model in readings.sourceModels {
+            for model in sourceModels {
                 if let frequency = model.frequency(ofNormalized: normalized), frequency > candidates[edit] ?? -.infinity {
                     candidates[edit] = frequency
                 }
@@ -393,18 +422,119 @@ struct Detector {
               best.value >= Self.spellingFixMinimumFrequency(length: typed.count),
               ranked.count < 2 || best.value - ranked[1].value >= Self.spellingFixLead
         else { return nil }
-
-        // Keep the punctuation around the word: "teh," → "the,"
-        guard let range = readings.original.firstRange(of: typed) else { return nil }
-        var replacement = readings.original
-        replacement.replaceSubrange(range, with: best.key)
-        return Correction(
-            original: readings.original, replacement: replacement, targetLayoutID: layouts.current.id,
-            typedWord: typed.lowercased())
+        return (best.key, best.value)
     }
+
+    /// `typed`, a word no lexicon knows, read as a word with something glued to it that should
+    /// stand apart, each with the frequency of the word that makes it plausible:
+    /// - on a Cyrillic layout, a last `б` or `ю` typed on the keys of U.S. `,` and `.`: `пирогб` →
+    ///   `пирог,` (frequency of `пирог`);
+    /// - a missing hyphen, when the lexicon knows the word with it: `почемуто` → `почему-то`,
+    ///   `коекак` → `кое-как`, `изза` → `из-за`;
+    /// - a Russian particle `бы`, `же` or `ли` joined to a known word: `кембы` → `кем бы`
+    ///   (frequency of `кем`).
+    /// Case is kept: `Пирогб` → `Пирог,`.
+    private func separations(
+        of typed: String, keys: [Key], layout: any Layout, models sourceModels: [LanguageModel]
+    ) -> [(word: String, frequency: Double)] {
+        func frequency(_ word: String) -> Double? {
+            sourceModels.compactMap { $0.frequency(of: word) }.max()
+        }
+        let letters = Array(typed)
+        var found: [(word: String, frequency: Double)] = []
+        if layout.language?.script == .cyrillic, let last = keys.last, !last.shift,
+           let mark = Self.punctuationKeys[last.code], letters.count - 1 >= Self.minimumSeparatedLength,
+           let value = frequency(String(letters.dropLast())), value >= Self.separationMinimumFrequency {
+            found.append((String(letters.dropLast()) + mark, value))
+        }
+        for split in stride(from: Self.minimumSeparatedLength, through: letters.count - Self.minimumSeparatedLength, by: 1) {
+            let hyphenated = String(letters[..<split]) + "-" + String(letters[split...])
+            if let value = frequency(hyphenated), value >= Self.separationMinimumFrequency {
+                found.append((hyphenated, value))
+            }
+        }
+        if sourceModels.contains(where: { $0.language == .russian }) {
+            let lowercased = typed.lowercased()
+            // -то, -либо, -нибудь after a question word, and кое- before one, in forms the lexicon
+            // may not know: `какуюнибудь` → `какую-нибудь`
+            for suffix in Self.indefiniteSuffixes where lowercased.hasSuffix(suffix) {
+                let stem = String(letters.dropLast(suffix.count))
+                guard Self.questionWords.contains(LanguageModel.normalize(stem)) else { continue }
+                found.append((stem + "-" + String(letters.suffix(suffix.count)), Self.separationMinimumFrequency))
+            }
+            if lowercased.hasPrefix("кое"), Self.questionWords.contains(LanguageModel.normalize(String(lowercased.dropFirst(3)))) {
+                found.append((String(letters.prefix(3)) + "-" + String(letters.dropFirst(3)), Self.separationMinimumFrequency))
+            }
+            for particle in Self.russianParticles where lowercased.hasSuffix(particle) {
+                let stem = String(letters.dropLast(particle.count))
+                guard stem.count >= Self.minimumSeparatedLength, let value = frequency(stem),
+                      value >= Self.particleStemMinimumFrequency
+                else { continue }
+                found.append((stem + " " + String(letters.suffix(particle.count)), value))
+            }
+        }
+        return found
+    }
+
+    /// The keys of U.S. `,` and `.`, which type `б` and `ю` on Cyrillic layouts.
+    private static let punctuationKeys: [UInt16: String] = [43: ",", 47: "."]
+    /// Suffixes of Russian indefinite pronouns and adverbs, written with a hyphen.
+    private static let indefiniteSuffixes = ["то", "либо", "нибудь"]
+    /// Russian question words in all their forms (ё folded to е), which take `-то`, `-либо`,
+    /// `-нибудь` and `кое-`.
+    private static let questionWords: Set<String> = [
+        "кто", "кого", "кому", "кем", "ком",
+        "что", "чего", "чему", "чем",
+        "какой", "какая", "какое", "какие", "какого", "какую", "каким", "каком", "какому", "какою", "каких", "какими",
+        "чей", "чья", "чье", "чьи", "чьего", "чьей", "чью", "чьим", "чьем", "чьему", "чьею", "чьих", "чьими",
+        "где", "куда", "откуда", "когда", "как", "почему", "зачем", "отчего", "сколько", "скольких", "скольким",
+    ]
+    /// Russian particles written apart from the word before them.
+    private static let russianParticles = ["бы", "же", "ли"]
+    /// Each part of a separated word has at least this many letters.
+    static let minimumSeparatedLength = 2
+    /// How common the word that makes a separation plausible must be.
+    static let separationMinimumFrequency = 3.0
+    /// How common a word must be to be read with a particle glued to it.
+    static let particleStemMinimumFrequency = 3.5
 
     /// How much more frequent (Zipf) the best fix must be than the next one.
     static let spellingFixLead = 1.0
+
+    /// The word with a second capital, from Shift held a key too long, lowered (`HEllo` → `Hello`):
+    /// a spelling fix for a word typed in the right layout.
+    func twoCapitalsFix(for word: [Key], layouts: ActiveLayouts, exceptions: Set<String>) -> Correction? {
+        guard let readings = readings(of: word, layouts: layouts, recent: [:]),
+              !Self.isSkipped(readings.original),
+              !exceptions.contains(readings.typed.lowercased())
+        else { return nil }
+        let fixed = fixingTwoCapitals(in: readings.original, languages: readings.sourceModels.map(\.language))
+        guard fixed != readings.original else { return nil }
+        return Correction(
+            original: readings.original, replacement: fixed, targetLayoutID: layouts.current.id,
+            typedWord: readings.typed.lowercased())
+    }
+
+    /// `text`, a word that may have punctuation around it, with its second capital lowered when
+    /// Shift was held a key too long: `HEllo` → `Hello`, `КОгда,` → `Когда,`. Only when two capitals
+    /// are followed by at least two lowercase letters (`IDs`, `GHz` stay) and one of `languages`
+    /// knows the word in lowercase (`DBeaver` stays).
+    func fixingTwoCapitals(in text: String, languages: [Language]) -> String {
+        var characters = Array(text)
+        let range = Self.coreRange(characters.map(String.init))
+        let core = characters[range]
+        guard core.count >= 4, core.allSatisfy(\.isLetter),
+              core[range.lowerBound].isUppercase, core[range.lowerBound + 1].isUppercase,
+              core.dropFirst(2).allSatisfy(\.isLowercase),
+              !Self.twoCapitalNames.contains(String(core)),
+              languages.contains(where: { models[$0]?.frequency(of: String(core)) != nil })
+        else { return text }
+        characters.replaceSubrange(range.lowerBound + 1 ... range.lowerBound + 1, with: core[range.lowerBound + 1].lowercased())
+        return String(characters)
+    }
+
+    /// Names spelled with two capitals on purpose, though the lexicon knows them in lowercase.
+    static let twoCapitalNames: Set<String> = ["ВКонтакте"]
 
     /// Short words have many neighbours: their fix must be a very common word.
     private static func spellingFixMinimumFrequency(length: Int) -> Double {
