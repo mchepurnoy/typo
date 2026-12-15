@@ -102,6 +102,7 @@ TRANSLATIONS = {
     "Add ё, umlauts and accents where certain (еще → ещё, konnen → können)":
         "Расставлять ё, умлауты и акценты, где это однозначно (еще → ещё, konnen → können)",
     "Play a sound on each correction": "Звук при каждом исправлении",
+    "Dress up the icon for holidays": "Праздничная иконка",
     "Check for updates automatically": "Проверять обновления автоматически",
     # Settings: Words
     "Search": "Поиск",

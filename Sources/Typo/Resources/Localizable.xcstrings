@@ -303,6 +303,16 @@
         }
       }
     },
+    "Dress up the icon for holidays": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Праздничная иконка"
+          }
+        }
+      }
+    },
     "English": {
       "localizations": {
         "ru": {

@@ -2,6 +2,16 @@
 
 Each release's notes: `scripts/package-release.sh` publishes the section headed with the version from `Support/Info.plist` on GitHub Releases and in the update window. Write them for people who use Typo.
 
+## 0.6.0
+
+- **Convert a selection.** Select text typed in the wrong layout and double-tap Shift: `Ghbdtn? vbh!` becomes `Привет, мир!`, and the layout switches. Your clipboard stays untouched. Some apps (many web and Electron editors) do not show Typo their selection; there nothing happens.
+- **More typos fixed**, as part of "Fix typos in the right layout"; Backspace right after takes any of them back:
+  - punctuation typed out of U.S. habit on the Russian layout: `пирогб` → `пирог,`, `рубю` → `руб.`
+  - a missing hyphen or space: `почемуто` → `почему-то`, `коекак` → `кое-как`, `кембы` → `кем бы`
+  - Shift held a key too long: `HEllo` → `Hello`, `КОгда` → `Когда`, also in a word fixed from the wrong layout (`GHbdtn` → `Привет`)
+- From 20 December to 8 January the icon wears a Santa hat. Settings → General → "Dress up the icon for holidays" takes it off.
+- Spotlight finds Typo when its name is typed on the Russian layout: `ензщ`.
+
 ## 0.5.1
 
 - **Check Words.** Settings → Words → **Check Words…** lists the exceptions and learned words that look wrong, with the reason for each: an exception that stops Typo from fixing a common word (`rfr` → `как`, `yt` → `не`), an exception that is just a typo (`сегодн`, `скоор`), a real word learned by mistake (`сохранять` → `cj[hfyznm`), or two words learned both ways. Untick what you want to keep and press Remove.

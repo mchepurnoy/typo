@@ -270,6 +270,14 @@ public struct Engine: Sendable {
             defer { remember(known) }
             let layoutCorrection = wordLayouts.flatMap(correction)
             let quietApp = activeApp.map(settings.typoFixExcludedApps.contains) == true
+            // Typed in the right layout, with Shift held a key too long: "HEllo"
+            if let wordLayouts, layoutCorrection == nil, settings.fixesTypos, !quietApp,
+               let fix = detector.twoCapitalsFix(for: word, layouts: wordLayouts, exceptions: settings.exceptions) {
+                streak = nil
+                let conversion = Revertible(correction: fix, kind: .spellingFix, boundary: boundary, switchedFrom: nil)
+                if boundary == .space { revertible = conversion }
+                return .swallow([.erase(fix.original.count), .type(fix.replacement), .replayBoundary], rewrite: conversion.made)
+            }
             // Typed in the right layout, but without a ё, umlaut or accent it certainly takes
             if let wordLayouts, layoutCorrection == nil, settings.restoresAccents, !quietApp,
                let restoration = detector.accentRestoration(
@@ -290,7 +298,7 @@ public struct Engine: Sendable {
                 if boundary == .space { revertible = conversion }
                 return .swallow([.erase(fix.original.count), .type(fix.replacement), .replayBoundary], rewrite: conversion.made)
             }
-            guard var correction = layoutCorrection.map({ accented($0, quietApp: quietApp, layouts: layouts) }),
+            guard var correction = layoutCorrection.map({ polished($0, quietApp: quietApp, layouts: layouts) }),
                   let wordLayouts
             else {
                 streak = nil
@@ -312,7 +320,7 @@ public struct Engine: Sendable {
                 guard let earlier = detector.retroactiveCorrection(
                     for: before.keys, layouts: ActiveLayouts(current: before.layout, enabled: wordLayouts.enabled),
                     targetLayoutID: correction.targetLayoutID, exceptions: settings.exceptions)
-                    .map({ accented($0, quietApp: quietApp, layouts: layouts) })
+                    .map({ polished($0, quietApp: quietApp, layouts: layouts) })
                 else { break }
                 // Reverting it keeps the earliest word as typed: that is the guess Backspace rejects,
                 // while the word detection converted on its own stays correctable
@@ -334,6 +342,17 @@ public struct Engine: Sendable {
             if boundary == .space { revertible = conversion }
             return .swallow(actions, rewrite: conversion.made)
         }
+    }
+
+    /// Selected text the user asked to convert with the hotkey, re-read under the other script's
+    /// layout (see `SelectionConversion.make`). Not learned and never an exception: a selection is
+    /// many words, picked by hand. What was tracked before is forgotten, since the text changes.
+    /// `nil` while typo is inactive or when there is nothing to convert.
+    public mutating func convertSelection(_ text: String, layouts: ActiveLayouts) -> SelectionConversion? {
+        guard !isInactive, let conversion = SelectionConversion.make(text, layouts: layouts, recent: recentLayouts)
+        else { return nil }
+        forgetAll()
+        return conversion
     }
 
     /// If the word just typed repeats, on a layout of another script, the keys of a word the user
@@ -364,14 +383,16 @@ public struct Engine: Sendable {
     }
 
     /// The correction with a certain ё, umlaut or accent of its target language restored in the
-    /// replacement: re-readings come out without them.
-    private func accented(_ correction: Correction, quietApp: Bool, layouts: ActiveLayouts) -> Correction {
-        guard settings.restoresAccents, !quietApp,
-              let language = layouts.enabled.first(where: { $0.id == correction.targetLayoutID })?.language
+    /// replacement (re-readings come out without them), and a second capital from Shift held a key
+    /// too long lowered (`GHbdtn` → `Привет`).
+    private func polished(_ correction: Correction, quietApp: Bool, layouts: ActiveLayouts) -> Correction {
+        guard !quietApp, let language = layouts.enabled.first(where: { $0.id == correction.targetLayoutID })?.language
         else { return correction }
+        var replacement = correction.replacement
+        if settings.fixesTypos { replacement = detector.fixingTwoCapitals(in: replacement, languages: [language]) }
+        if settings.restoresAccents { replacement = detector.restoringAccents(in: replacement, language: language) }
         return Correction(
-            original: correction.original,
-            replacement: detector.restoringAccents(in: correction.replacement, language: language),
+            original: correction.original, replacement: replacement,
             targetLayoutID: correction.targetLayoutID, typedWord: correction.typedWord,
             isKnownWord: correction.isKnownWord)
     }
@@ -431,7 +452,7 @@ public struct Engine: Sendable {
             return .pass
         }
 
-        correction = accented(correction, quietApp: false, layouts: layouts)
+        correction = polished(correction, quietApp: false, layouts: layouts)
         streak = nil
         let switched = layouts.current.id != correction.targetLayoutID
         var conversion = Revertible(
